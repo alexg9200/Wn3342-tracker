@@ -122,6 +122,19 @@
   .inair strong{ display:block; font-size:18px; margin-bottom:2px; }
   @media (prefers-color-scheme: dark){ .inair{ background:#22367a; } }
 
+  /* Pickup drive */
+  .pickup{ background:var(--card); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); padding:20px; margin:0 0 16px; }
+  .pickup h2{ font-size:15px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--blue); margin:0 0 14px; }
+  .drive-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:520px){ .drive-grid{ grid-template-columns:1fr; } }
+  .drive-box{ background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  .drive-box .drive-label{ font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .drive-box .drive-time{ font-size:32px; font-weight:800; line-height:1.1; margin:4px 0 4px; }
+  .drive-box .drive-time span{ font-size:16px; font-weight:700; color:var(--muted); }
+  .drive-box .drive-detail{ font-size:15px; color:var(--ink); line-height:1.45; }
+  .drive-box .drive-detail .route-line{ color:var(--muted); font-size:14px; }
+  .pickup .drive-note{ font-size:14px; color:var(--muted); margin:12px 0 0; line-height:1.5; }
+
   footer{ margin-top:26px; font-size:15px; color:var(--muted); text-align:center; line-height:1.6; }
   footer .clock{ font-variant-numeric:tabular-nums; }
 </style>
@@ -223,6 +236,29 @@
       <strong>✈ When we'll be in the air</strong>
       Roughly 10:41 PM – 1:06 AM ET tonight. Pickup: <strong>1:06 AM at ISP, Gate A5</strong> — we'll text when we land.
     </div>
+  </section>
+
+  <section class="pickup" aria-label="Pickup drive times">
+    <h2>🚗 Pickup drive — home ↔ ISP</h2>
+    <div class="drive-grid">
+      <div class="drive-box">
+        <div class="drive-label">Pickup drive from home</div>
+        <div class="drive-time">~28 min <span>· 19 miles</span></div>
+        <div class="drive-detail">
+          <span class="route-line">57 Vermont St, Melville → Long Island MacArthur (ISP)</span><br />
+          Leave by <strong>12:38 AM</strong> to be at ISP for the 1:06 AM landing
+        </div>
+      </div>
+      <div class="drive-box">
+        <div class="drive-label">Ride home</div>
+        <div class="drive-time">~28 min <span>· 19 miles</span></div>
+        <div class="drive-detail">
+          <span class="route-line">Long Island MacArthur (ISP) → 57 Vermont St, Melville</span><br />
+          Home around <strong>1:45 AM</strong> after pickup &amp; bags
+        </div>
+      </div>
+    </div>
+    <p class="drive-note">Drive times checked 10:44 PM ET with current traffic — about the same both ways late at night.</p>
   </section>
 
   <footer>
