@@ -44,7 +44,10 @@
   .eta-top .eta-side{ text-align:right; flex:0 0 auto; }
   .eta-top .eta-delay{ display:inline-block; background:#fff; color:#a30f22; font-size:14px; font-weight:800; border-radius:99px; padding:6px 12px; line-height:1.2; }
   .eta-top .eta-was{ display:block; font-size:14px; opacity:.9; margin-top:8px; }
-  @media (max-width:520px){ .eta-top .eta-time{ font-size:44px; } .eta-top .eta-side{ text-align:left; } }
+  .eta-top .eta-countdown{ flex:1 1 100%; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.38); border-radius:12px; padding:10px 14px; margin-top:4px; }
+  .eta-top .eta-countdown .cd-label{ font-size:14px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; opacity:.95; }
+  .eta-top .eta-countdown .cd-value{ font-size:26px; font-weight:800; line-height:1.1; letter-spacing:-.01em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  @media (max-width:520px){ .eta-top .eta-time{ font-size:44px; } .eta-top .eta-side{ text-align:left; } .eta-top .eta-countdown .cd-value{ font-size:23px; } }
 
   /* Last updated — top of page */
   .updated-bar{ display:inline-flex; align-items:center; gap:8px; background:var(--card); border:1.5px solid var(--blue); border-radius:99px; padding:8px 16px; margin:0 0 16px; font-size:17px; box-shadow:var(--shadow); }
@@ -119,50 +122,6 @@
   .inair strong{ display:block; font-size:18px; margin-bottom:2px; }
   @media (prefers-color-scheme: dark){ .inair{ background:#22367a; } }
 
-  /* Live tracking */
-  .section-title{ font-size:24px; letter-spacing:-.01em; margin:26px 0 6px; }
-  .section-note{ font-size:17px; color:var(--muted); margin:0 0 14px; }
-  .track-btns{ display:grid; gap:12px; }
-  .track-btn{ display:flex; align-items:center; gap:14px; text-decoration:none; background:var(--card); border:1.5px solid var(--blue); border-radius:16px; padding:16px; min-height:64px; box-shadow:var(--shadow); }
-  .track-btn:active{ transform:scale(.99); }
-  .track-btn .ic{ flex:0 0 auto; width:44px; height:44px; border-radius:12px; background:var(--blue); color:#fff; display:grid; place-items:center; font-size:22px; }
-  .track-btn .t strong{ display:block; font-size:19px; line-height:1.2; }
-  .track-btn .t span{ font-size:15px; color:var(--muted); }
-  .track-btn .arrow{ margin-left:auto; font-size:22px; color:var(--blue); font-weight:700; }
-  .track-btn.primary{ background:var(--blue); color:#fff; border-color:var(--blue); }
-  .track-btn.primary .t span{ color:#dbe3ff; }
-  .track-btn.primary .ic{ background:#fff; color:var(--blue); }
-  .track-btn.primary .arrow{ color:#fff; }
-
-  /* Timeline */
-  .timeline{ position:relative; margin:8px 0 0 10px; padding-left:34px; }
-  .timeline::before{ content:""; position:absolute; left:11px; top:14px; bottom:18px; width:3px; background:var(--line); border-radius:99px; }
-  .leg{ position:relative; padding:0 0 22px; }
-  .leg:last-child{ padding-bottom:4px; }
-  .leg .marker{ position:absolute; left:-34px; top:2px; width:25px; height:25px; border-radius:50%; display:grid; place-items:center; font-size:14px; font-weight:800; background:var(--card); border:2.5px solid var(--line); color:var(--muted); z-index:1; }
-  .leg.done .marker{ background:var(--green); border-color:var(--green); color:#fff; }
-  .leg.now .marker{ background:var(--yellow); border-color:#d99e06; color:#3a2a00; animation:pulse 2s infinite; }
-  @media (prefers-reduced-motion: reduce){ .leg.now .marker{ animation:none; } }
-  .leg.ours .marker{ background:var(--blue); border-color:var(--blue); color:#fff; }
-  .leg-card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px; box-shadow:var(--shadow); }
-  .leg.now .leg-card{ border-color:#d99e06; background:var(--amber-bg); }
-  .leg.ours .leg-card{ border:2px solid var(--blue); }
-  .leg-head{ display:flex; flex-wrap:wrap; gap:8px; align-items:baseline; justify-content:space-between; }
-  .leg-head .fn{ font-size:18px; font-weight:800; }
-  .leg-head .rt{ font-size:18px; font-weight:700; }
-  .leg-meta{ font-size:16px; color:var(--muted); margin-top:4px; }
-  .leg-meta strong{ color:var(--ink); }
-  .badge{ display:inline-block; font-size:13px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; border-radius:99px; padding:4px 10px; }
-  .badge.done{ background:var(--green-bg); color:var(--green); }
-  .badge.now{ background:var(--yellow); color:#3a2a00; }
-  .badge.next{ background:var(--card2); color:var(--muted); border:1px solid var(--line); }
-  .badge.ours{ background:var(--blue); color:#fff; }
-  .leg-note{ font-size:16px; margin-top:8px; }
-
-  .explain{ font-size:17px; }
-  .explain p{ margin:0 0 10px; }
-  .explain p:last-child{ margin-bottom:0; }
-
   footer{ margin-top:26px; font-size:15px; color:var(--muted); text-align:center; line-height:1.6; }
   footer .clock{ font-variant-numeric:tabular-nums; }
 </style>
@@ -182,9 +141,13 @@
       <span class="eta-delay">2 hr 11 min late</span>
       <span class="eta-was">Scheduled 10:55 PM</span>
     </div>
+    <div class="eta-countdown">
+      <span class="cd-label" id="landingCountdownLabel">⏱ Landing in</span>
+      <span class="cd-value" id="landingCountdown">—</span>
+    </div>
   </div>
 
-  <p class="updated-bar" role="status"><span class="clock-ic" aria-hidden="true">🕒</span> Last updated <strong id="lastUpdated">Fri Dec 18, 2026 at 10:36 PM ET</strong></p>
+  <p class="updated-bar" role="status"><span class="clock-ic" aria-hidden="true">🕒</span> Last updated <strong id="lastUpdated">Fri Dec 18, 2026 at 10:40 PM ET</strong></p>
 
   <div class="banner" role="status">
     <div class="dot" aria-hidden="true"></div>
@@ -197,7 +160,7 @@
   <div class="nowstrip" role="status" aria-label="Where the plane is now">
     <h2>Where the plane is now</h2>
     <p class="status">✈ WN 3342 at West Palm Beach (PBI) — awaiting departure from Gate B5</p>
-    <p class="detail">Our plane (Boeing 737, tail <strong>N290WN</strong>) is on the ground at PBI — no leg is airborne. It arrived on <strong>WN 4815</strong> (out <strong>7:30 PM</strong> from Gate A4, takeoff <strong>7:42 PM</strong>, landed <strong>9:59 PM</strong>, in <strong>10:05 PM</strong> at Gate B5 — 100% complete). Now as <strong>WN 3342</strong> it awaits departure: estimated out <strong>10:41 PM</strong> from Gate B5, estimated takeoff <strong>10:51 PM</strong>, estimated arrival at ISP <strong>1:06 AM</strong> — 0% complete.</p>
+    <p class="detail">Our plane (Boeing 737, tail <strong>N290WN</strong>) is on the ground at PBI as <strong>WN 3342</strong>, awaiting departure: estimated out <strong>10:41 PM</strong> from Gate B5, estimated takeoff <strong>10:51 PM</strong>, estimated arrival at ISP <strong>1:06 AM</strong> — 0% complete.</p>
     <div class="progress" aria-hidden="true"><div class="fill" style="width:0%"></div></div>
     <div class="progress-labels" aria-hidden="true"><span>West Palm Beach (PBI)</span><span>Awaiting departure — 0%</span><span>Long Island (ISP)</span></div>
     <p class="links">Track our flight: <a href="https://www.flightaware.com/live/flight/SWA3342" target="_blank" rel="noopener"><strong>FlightAware</strong></a> · <a href="https://www.flightradar24.com/data/flights/wn3342" target="_blank" rel="noopener"><strong>Flightradar24</strong></a></p>
@@ -213,7 +176,7 @@
       <div class="frame">
         <div id="map" role="img" aria-label="Map showing the plane on the ground at West Palm Beach (PBI), awaiting departure as WN 3342"></div>
       </div>
-      <p class="caption"><strong>N290WN right now:</strong> On the ground at West Palm Beach (PBI), awaiting departure as WN 3342 — latitude 26.6829, longitude -80.10111, altitude 0, groundspeed 0 kt, heading 141°, as of 10:36 PM ET — the page's watch refreshes this as the plane moves · <a href="https://www.openstreetmap.org/?mlat=26.6829&amp;mlon=-80.10111&amp;bbox=-80.70111%2C26.1829%2C-79.50111%2C27.1829#map=8/26.6829/-80.10111" target="_blank" rel="noopener">Bigger map ↗</a></p>
+      <p class="caption"><strong>N290WN right now:</strong> On the ground at West Palm Beach (PBI), awaiting departure as WN 3342 — latitude 26.6829, longitude -80.10111, altitude 0, groundspeed 0 kt, heading 141°, as of 10:40 PM ET — the page's watch refreshes this as the plane moves · <a href="https://www.openstreetmap.org/?mlat=26.6829&amp;mlon=-80.10111&amp;bbox=-80.70111%2C26.1829%2C-79.50111%2C27.1829#map=8/26.6829/-80.10111" target="_blank" rel="noopener">Bigger map ↗</a></p>
     </div>
   </div>
 
@@ -253,83 +216,19 @@
       <div><span>Arrival gate — ISP</span>Gate A5</div>
       <div><span>Passengers</span>Alex &amp; Rachel</div>
       <div><span>Plane</span>Boeing 737 · N290WN</div>
+      <div><span>Baggage claim — ISP</span>Not assigned yet</div>
     </div>
 
     <div class="inair">
       <strong>✈ When we'll be in the air</strong>
-      Roughly 10:41 PM – 1:06 AM ET tonight. That's the best window to watch us — use the tracking links in the log below.
+      Roughly 10:41 PM – 1:06 AM ET tonight. Pickup: <strong>1:06 AM at ISP, Gate A5</strong> — we'll text when we land.
     </div>
   </section>
 
-  <h2 class="section-title">Our plane's day — the full log</h2>
-  <p class="section-note">Same plane all day: Boeing 737, tail <strong>N290WN</strong>. It's flown across the country to get to us. All times Eastern, Fri Dec 18.</p>
-
-  <div class="timeline">
-    <div class="leg done">
-      <div class="marker" aria-hidden="true">✓</div>
-      <div class="leg-card">
-        <div class="leg-head"><span class="fn">WN 3444</span><span class="rt">Phoenix → Las Vegas</span><span class="badge done">Done</span></div>
-        <p class="leg-meta">Departed <strong>1:21 AM</strong> · Arrived <strong>2:21 AM</strong> — about 25 min late</p>
-        <p class="leg-note">Track live: <a href="https://www.flightaware.com/live/flight/SWA3444" target="_blank" rel="noopener"><strong>FlightAware</strong></a> · <a href="https://www.flightradar24.com/data/flights/wn3444" target="_blank" rel="noopener"><strong>Flightradar24</strong></a></p>
-      </div>
-    </div>
-
-    <div class="leg done">
-      <div class="marker" aria-hidden="true">✓</div>
-      <div class="leg-card">
-        <div class="leg-head"><span class="fn">WN 202</span><span class="rt">Las Vegas → Houston Hobby</span><span class="badge done">Done</span></div>
-        <p class="leg-meta">Departed <strong>7:58 AM</strong> · Arrived <strong>10:38 AM</strong> — on time</p>
-        <p class="leg-note">Track live: <a href="https://www.flightaware.com/live/flight/SWA202" target="_blank" rel="noopener"><strong>FlightAware</strong></a> · <a href="https://www.flightradar24.com/data/flights/wn202" target="_blank" rel="noopener"><strong>Flightradar24</strong></a></p>
-      </div>
-    </div>
-
-    <div class="leg done">
-      <div class="marker" aria-hidden="true">✓</div>
-      <div class="leg-card">
-        <div class="leg-head"><span class="fn">WN 202</span><span class="rt">Houston Hobby → Miami</span><span class="badge done">Done</span></div>
-        <p class="leg-meta">Departed <strong>11:29 AM</strong> · Arrived <strong>1:42 PM</strong> — on time</p>
-        <p class="leg-note">Track live: <a href="https://www.flightaware.com/live/flight/SWA202" target="_blank" rel="noopener"><strong>FlightAware</strong></a> · <a href="https://www.flightradar24.com/data/flights/wn202" target="_blank" rel="noopener"><strong>Flightradar24</strong></a></p>
-      </div>
-    </div>
-
-    <div class="leg done">
-      <div class="marker" aria-hidden="true">✓</div>
-      <div class="leg-card">
-        <div class="leg-head"><span class="fn">WN 202</span><span class="rt">Miami → Baltimore</span><span class="badge done">Arrived / Delayed</span></div>
-        <p class="leg-meta">Departed <strong>3:10 PM</strong> from Gate G19 · Landed <strong>6:32 PM</strong> · Arrived at gate <strong>6:34 PM</strong> (estimated in 6:37 PM; scheduled 4:50 PM) at Gate A4</p>
-        <p class="leg-note"><strong>This is where the delay started.</strong> This leg ran about 1 hr 45 min late, and every flight after it tonight inherits that delay. The plane has since left Baltimore on WN 4815. Track live: <a href="https://www.flightaware.com/live/flight/SWA202" target="_blank" rel="noopener"><strong>FlightAware</strong></a> · <a href="https://www.flightradar24.com/data/flights/wn202" target="_blank" rel="noopener"><strong>Flightradar24</strong></a></p>
-      </div>
-    </div>
-
-    <div class="leg done">
-      <div class="marker" aria-hidden="true">✓</div>
-      <div class="leg-card">
-        <div class="leg-head"><span class="fn">WN 4815</span><span class="rt">Baltimore → West Palm Beach</span><span class="badge done">Arrived / Delayed</span></div>
-        <p class="leg-meta">Departed the gate <strong>7:30 PM</strong> from Gate A4 (scheduled 4:55 PM) · Took off <strong>7:42 PM</strong> · Landed <strong>9:59 PM</strong> · Arrived <strong>10:05 PM</strong> at Gate B5 (scheduled 7:35 PM) · <strong>100% complete</strong></p>
-        <p class="leg-note">This is the <strong>inbound flight that becomes our flight</strong> — it has arrived at PBI at Gate B5, our exact departure gate. Track live: <a href="https://www.flightaware.com/live/flight/SWA4815" target="_blank" rel="noopener"><strong>FlightAware</strong></a> · <a href="https://www.flightradar24.com/data/flights/wn4815" target="_blank" rel="noopener"><strong>Flightradar24</strong></a></p>
-      </div>
-    </div>
-
-    <div class="leg ours">
-      <div class="marker" aria-hidden="true">★</div>
-      <div class="leg-card">
-        <div class="leg-head"><span class="fn">WN 3342</span><span class="rt">West Palm Beach → Long Island</span><span class="badge ours">Scheduled / Delayed</span></div>
-        <p class="leg-meta">Estimated depart <strong>10:41 PM</strong> from Gate B5 (scheduled 8:15 PM) · Estimated takeoff <strong>10:51 PM</strong> · Estimated landing <strong>1:06 AM</strong> · Estimated arrive <strong>1:06 AM</strong> Sat Dec 19 (scheduled 10:55 PM) at Gate A5 · <strong>0% complete</strong></p>
-        <p class="leg-note"><strong>Alex &amp; Rachel are on this one.</strong> Once the plane lands from Baltimore, it turns around and takes us home. Track live: <a href="https://www.flightaware.com/live/flight/SWA3342" target="_blank" rel="noopener"><strong>FlightAware</strong></a> · <a href="https://www.flightradar24.com/data/flights/wn3342" target="_blank" rel="noopener"><strong>Flightradar24</strong></a></p>
-      </div>
-    </div>
-  </div>
-
-  <h2 class="section-title">Why so late?</h2>
-  <div class="card explain">
-    <p>The plane was on time all morning — Phoenix, Las Vegas, Houston, and Miami all went fine. The Miami → Baltimore leg left late and lost more time on the way, and it has now landed at Baltimore — so the plane gets to West Palm Beach, and then to us, about two hours behind schedule.</p>
-    <p>No change to pickup beyond the new time: <strong>1:06 AM at ISP, Gate A5</strong>. We'll text when we land.</p>
-  </div>
-
   <footer>
-    <p>Last checked <span id="lastUpdatedFooter">Fri Dec 18, 2026 at 10:36 PM ET</span> · Source: FlightAware<br />
+    <p>Last checked <span id="lastUpdatedFooter">Fri Dec 18, 2026 at 10:40 PM ET</span> · Source: FlightAware<br />
     This page auto-refreshes every 5 minutes · <span class="clock" id="nowET"></span><br />
-    Times are estimates and can keep moving — the tracking links in the log above always show the newest numbers.</p>
+    Times are estimates and can keep moving — the tracking links above always show the newest numbers.</p>
   </footer>
 
 </main>
@@ -389,6 +288,34 @@
       }catch(e){}
     }
     tick(); setInterval(tick, 1000);
+  })();
+</script>
+<script>
+  /* Live landing countdown — target is the current estimated ISP arrival, in sync with the ETA banner above */
+  (function(){
+    var LANDING_ETA_MS = new Date('2026-12-19T01:06:00-05:00').getTime();
+    var valueEl = document.getElementById('landingCountdown');
+    var labelEl = document.getElementById('landingCountdownLabel');
+    if (!valueEl) return;
+    function pad(n){ return (n < 10 ? '0' : '') + n; }
+    function updateCountdown(){
+      var diff = LANDING_ETA_MS - Date.now();
+      if (diff > 0) {
+        if (labelEl) labelEl.textContent = '⏱ Landing in';
+        var totalSec = Math.floor(diff / 1000);
+        var h = Math.floor(totalSec / 3600);
+        var m = Math.floor((totalSec % 3600) / 60);
+        var s = totalSec % 60;
+        valueEl.textContent = h > 0 ? (h + 'h ' + pad(m) + 'm ' + pad(s) + 's') : (m + 'm ' + pad(s) + 's');
+      } else if (diff > -15 * 60 * 1000) {
+        if (labelEl) labelEl.textContent = '🛬 Landing now';
+        valueEl.textContent = 'Landing now';
+      } else {
+        if (labelEl) labelEl.textContent = '🛬 Landed';
+        valueEl.textContent = 'Landed';
+      }
+    }
+    updateCountdown(); setInterval(updateCountdown, 1000);
   })();
 </script>
 </body>
