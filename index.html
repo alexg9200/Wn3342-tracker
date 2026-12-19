@@ -184,7 +184,7 @@
     </div>
   </div>
 
-  <p class="updated-bar" role="status"><span class="clock-ic" aria-hidden="true">🕒</span> Last updated <strong id="lastUpdated">Fri Dec 18, 2026 at 9:51 PM ET</strong></p>
+  <p class="updated-bar" role="status"><span class="clock-ic" aria-hidden="true">🕒</span> Last updated <strong id="lastUpdated">Fri Dec 18, 2026 at 9:52 PM ET</strong></p>
 
   <div class="banner" role="status">
     <div class="dot" aria-hidden="true"></div>
@@ -211,9 +211,9 @@
     </button>
     <div class="map-panel" id="mapPanel" hidden>
       <div class="frame">
-        <div id="map" role="img" aria-label="Map showing the plane airborne on WN 4815 at 3,600 feet, descending"></div>
+        <div id="map" role="img" aria-label="Map showing the plane airborne on WN 4815 at 2,100 feet, descending"></div>
       </div>
-      <p class="caption"><strong>N290WN right now:</strong> Airborne on WN 4815 — latitude 26.79724, longitude -80.23241, altitude 3,600 ft and descending, groundspeed 196 knots, heading 265°, as of 9:51 PM ET — the page's watch refreshes this as the plane moves · <a href="https://www.openstreetmap.org/?mlat=26.79724&amp;mlon=-80.23241&amp;bbox=-80.83241%2C26.29724%2C-79.63241%2C27.29724#map=8/26.79724/-80.23241" target="_blank" rel="noopener">Bigger map ↗</a></p>
+      <p class="caption"><strong>N290WN right now:</strong> Airborne on WN 4815 — latitude 26.75761, longitude -80.33094, altitude 2,100 ft and descending, groundspeed 184 knots, heading 188°, as of 9:53 PM ET — the page's watch refreshes this as the plane moves · <a href="https://www.openstreetmap.org/?mlat=26.75761&amp;mlon=-80.33094&amp;bbox=-80.93094%2C26.25761%2C-79.73094%2C27.25761#map=8/26.75761/-80.33094" target="_blank" rel="noopener">Bigger map ↗</a></p>
     </div>
   </div>
 
@@ -327,7 +327,7 @@
   </div>
 
   <footer>
-    <p>Last checked <span id="lastUpdatedFooter">Fri Dec 18, 2026 at 9:51 PM ET</span> · Source: FlightAware<br />
+    <p>Last checked <span id="lastUpdatedFooter">Fri Dec 18, 2026 at 9:52 PM ET</span> · Source: FlightAware<br />
     This page auto-refreshes every 5 minutes · <span class="clock" id="nowET"></span><br />
     Times are estimates and can keep moving — the tracking links in the log above always show the newest numbers.</p>
   </footer>
@@ -336,8 +336,8 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
   /* ===== Plane position — the 5-minute watch updates ONLY these two values ===== */
-  var PLANE_LAT = 26.79724;
-  var PLANE_LON = -80.23241;
+  var PLANE_LAT = 26.75761;
+  var PLANE_LON = -80.33094;
   /* ============================================================================ */
   (function(){
     var toggle = document.getElementById('mapToggle');
@@ -358,7 +358,7 @@
         iconSize: [44, 44],
         iconAnchor: [22, 22]
       });
-      L.marker([PLANE_LAT, PLANE_LON], { icon: planeIcon, title: 'N290WN — airborne on WN 4815 at 3,600 ft, descending' }).addTo(map);
+      L.marker([PLANE_LAT, PLANE_LON], { icon: planeIcon, title: 'N290WN — airborne on WN 4815 at 2,100 ft, descending' }).addTo(map);
     }
     toggle.addEventListener('click', function(){
       var opening = panel.hidden;
