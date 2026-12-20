@@ -7,7 +7,7 @@
 <meta http-equiv="refresh" content="300" />
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-<title>WN 3342 Flight Tracker</title>
+<title>Alex Greenberg · Flight Tracker</title>
 <style>
   button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
   body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -29,6 +29,17 @@
   body{ margin:0; background:var(--bg); color:var(--ink); font-family: ui-sans-system, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height:1.45; }
   a{ color:inherit; }
   .wrap{ max-width:760px; margin:0 auto; padding:18px 16px 40px; }
+
+  /* ===== Site shell: header + tabs (new apps get added as tabs here) ===== */
+  .site-header{ margin:0 0 14px; }
+  .site-name{ font-size:26px; font-weight:800; letter-spacing:-.02em; margin:0; }
+  .site-name span{ color:var(--blue); }
+  .site-tag{ font-size:15px; color:var(--muted); margin:2px 0 0; }
+  .tabs{ display:flex; gap:8px; flex-wrap:wrap; margin:0 0 18px; }
+  .tab-btn{ appearance:none; border:1.5px solid var(--line); background:var(--card); color:var(--ink); border-radius:99px; padding:9px 16px; font:inherit; font-size:16px; font-weight:700; cursor:pointer; min-height:44px; }
+  .tab-btn[aria-selected="true"]{ background:var(--blue); border-color:var(--blue); color:#fff; }
+  @media (prefers-color-scheme: dark){ .tab-btn[aria-selected="true"]{ background:#22367a; border-color:#22367a; } }
+  .tab-panel[hidden]{ display:none; }
 
   h1{ font-size:34px; line-height:1.05; letter-spacing:-.02em; margin:0 0 10px; }
   h1 .flightno{ color:var(--blue); white-space:nowrap; }
@@ -147,45 +158,57 @@
 <body>
 <main class="wrap">
 
-  <h1>Southwest <span class="flightno">WN 3342</span></h1>
+  <header class="site-header">
+    <p class="site-name">Alex <span>Greenberg</span></p>
+    <p class="site-tag">My apps, in one place.</p>
+  </header>
 
-  <div class="eta-top" role="status" aria-label="Landed at Islip (ISP): 1:10 AM ET">
+  <nav class="tabs" role="tablist" aria-label="My apps">
+    <button type="button" class="tab-btn" role="tab" id="tab-flight" aria-selected="true" aria-controls="panel-flight" data-tab="panel-flight">✈️ Flight Tracker</button>
+    <!-- Future apps: add a .tab-btn here and a matching .tab-panel below -->
+  </nav>
+
+  <section class="tab-panel" id="panel-flight" role="tabpanel" aria-labelledby="tab-flight">
+
+  <h1>Flight <span class="flightno">Tracker</span></h1>
+  <p class="sub">No flight loaded right now — this tab is ready for the next trip.</p>
+
+  <div class="eta-top" role="status" aria-label="No flight is currently being tracked">
     <div>
-      <p class="eta-label">🛬 Landed at Islip (ISP):</p>
-      <div class="eta-time">1:10 AM <span>ET</span></div>
-      <p class="eta-sub">Sat, Dec 19 · Long Island MacArthur · Runway 24 · Gate A5</p>
+      <p class="eta-label">✈️ Next flight</p>
+      <div class="eta-time">TBA</div>
+      <p class="eta-sub">Route, times, gates and baggage will appear here once a flight is loaded.</p>
     </div>
     <div class="eta-side">
-      <span class="eta-delay">Landed</span>
-      <span class="eta-was">Scheduled 10:55 PM</span>
+      <span class="eta-delay" style="color:var(--blue-dark)">Not scheduled yet</span>
     </div>
     <div class="eta-progress-wrap">
-      <p class="eta-progress-text">100% of flight completed <span>· landed PBI → ISP</span></p>
-      <div class="eta-progress" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Flight progress: 100 percent complete"><div class="fill" style="width:100%"></div></div>
+      <p class="eta-progress-text">0% of flight completed <span>· waiting for the next trip</span></p>
+      <div class="eta-progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Flight progress: 0 percent complete"><div class="fill" style="width:0%"></div></div>
     </div>
     <div class="eta-countdown">
-      <span class="cd-label">🛬 Landed</span>
-      <span class="cd-value">1:10 AM ET</span>
+      <span class="cd-label">✈️ Countdown</span>
+      <span class="cd-value">—</span>
     </div>
   </div>
 
-  <p class="updated-bar" role="status"><span class="clock-ic" aria-hidden="true">🕒</span> Last updated <strong id="lastUpdated">Sat Dec 19, 2026 at 1:11 AM ET</strong></p>
+  <p class="updated-bar" role="status"><span class="clock-ic" aria-hidden="true">🕒</span> Last updated <strong id="lastUpdated">—</strong></p>
 
   <div class="banner" role="status">
     <div class="dot" aria-hidden="true"></div>
     <div>
-      <h2>Landed — 2 hours 29 minutes late (scheduled departure 8:15 PM ET vs actual departure 10:44 PM ET)</h2>
-      <p>Flight WN 3342 landed at Long Island MacArthur (ISP) at <strong>1:10 AM ET</strong> on runway 24. Estimated gate arrival <strong>1:15 AM</strong> at Gate A5.</p>
+      <h2>No flight is being tracked right now</h2>
+      <p>When the next trip is booked, this tab will track it live — departure and arrival times, delays, gates, baggage claim, and pickup drives — in this same format.</p>
     </div>
   </div>
 
   <div class="nowstrip" role="status" aria-label="Where the plane is now">
     <h2>Where the plane is now</h2>
-    <p class="status">🛬 WN 3342 landed — on the ground at Long Island (ISP)</p>
-    <p class="detail">Our plane (Boeing 737, tail <strong>N290WN</strong>) has landed as <strong>WN 3342</strong>: actual gate departure <strong>10:44 PM</strong>, actual takeoff <strong>10:58 PM</strong>, actual landing at ISP <strong>1:10 AM</strong> on runway 24, estimated gate arrival <strong>1:15 AM</strong> at Gate A5 — status <strong>Landed</strong>.</p>
-    <div class="progress" aria-hidden="true"><div class="fill" style="width:100%"></div></div>
-    <div class="progress-labels" aria-hidden="true"><span>West Palm Beach (PBI)</span><span>Landed</span><span>Long Island (ISP)</span></div>
-    <p class="links">Track our flight: <a href="https://www.flightaware.com/live/flight/SWA3342" target="_blank" rel="noopener"><strong>FlightAware</strong></a> · <a href="https://www.flightradar24.com/data/flights/wn3342" target="_blank" rel="noopener"><strong>Flightradar24</strong></a></p>
+    <p class="status">✈️ No flight loaded</p>
+    <p class="detail">Once a flight is loaded, this strip shows where the plane is, what it is doing, and how far along the flight is.</p>
+    <div class="progress" aria-hidden="true"><div class="fill" style="width:0%"></div></div>
+    <div class="progress-labels" aria-hidden="true"><span>Departure</span><span>Not started</span><span>Arrival</span></div>
+    <p class="links">Tracking links will appear here once a flight is loaded.</p>
   </div>
 
   <div class="livemap" aria-label="Live map of the plane">
@@ -196,94 +219,111 @@
     </button>
     <div class="map-panel" id="mapPanel" hidden>
       <div class="frame">
-        <div id="map" role="img" aria-label="Map showing the plane on the ground at Long Island (ISP) at latitude 40.80285, longitude -73.09379, after landing as WN 3342"></div>
+        <div id="map" role="img" aria-label="Map — the plane's live position will appear here once a flight is loaded"></div>
       </div>
-      <p class="caption"><strong>N290WN right now:</strong> On the ground at ISP after landing as WN 3342 — current position latitude 40.80285, longitude -73.09379; groundspeed 30 knots, heading 225°, as of 1:09:57 AM ET · <a href="https://www.openstreetmap.org/?mlat=40.80285&amp;mlon=-73.09379&amp;bbox=-73.69379%2C40.30285%2C-72.49379%2C41.30285#map=8/40.80285/-73.09379" target="_blank" rel="noopener">Bigger map ↗</a></p>
+      <p class="caption"><strong>No flight loaded:</strong> the live map will show the plane here once a flight is being tracked.</p>
     </div>
   </div>
 
-  <section class="card" aria-label="Our flight details">
+  <section class="card" aria-label="Flight details">
     <div class="route">
       <div class="airport">
-        <div class="code">PBI</div>
-        <div class="city">West Palm Beach, FL</div>
+        <div class="code">TBD</div>
+        <div class="city">Departure city</div>
       </div>
       <div class="plane-track" aria-hidden="true">
         <div class="line"></div>
-        <div class="dur">~2 hrs 40 min in the air</div>
+        <div class="dur">Flight time TBA</div>
       </div>
       <div class="airport">
-        <div class="code">ISP</div>
-        <div class="city">Long Island MacArthur, NY</div>
+        <div class="code">TBD</div>
+        <div class="city">Arrival city</div>
       </div>
     </div>
 
     <div class="times">
       <div class="timebox">
-        <div class="label">Departs PBI</div>
-        <div class="est">10:44 PM</div>
-        <div class="was">Actual gate departure · Scheduled <s>8:15 PM</s> · Actual takeoff 10:58 PM</div>
-        <span class="delay-pill">2 hours 29 minutes late</span>
+        <div class="label">Departs</div>
+        <div class="est">TBA</div>
+        <div class="was">Scheduled departure will appear here once a flight is loaded.</div>
       </div>
       <div class="timebox">
-        <div class="label">Arrives ISP</div>
-        <div class="est">1:10 AM</div>
-        <div class="was">Actual landing · Scheduled <s>10:55 PM</s> · Sat Dec 19 · Runway 24 · Est. gate arrival 1:15 AM</div>
-        <span class="delay-pill">Landed</span>
+        <div class="label">Arrives</div>
+        <div class="est">TBA</div>
+        <div class="was">Scheduled arrival will appear here once a flight is loaded.</div>
       </div>
     </div>
 
     <div class="facts">
-      <div><span>Departure gate — PBI</span>Gate B5</div>
-      <div><span>Arrival gate — ISP</span>Gate A5</div>
-      <div><span>Passengers</span>Alex &amp; Rachel</div>
-      <div><span>Plane</span>Boeing 737 · N290WN</div>
-      <div><span>Status</span>Landed</div>
-      <div><span>Baggage claim — ISP</span>3</div>
+      <div><span>Departure gate</span>—</div>
+      <div><span>Arrival gate</span>—</div>
+      <div><span>Passengers</span>—</div>
+      <div><span>Plane</span>—</div>
+      <div><span>Status</span>No flight loaded</div>
+      <div><span>Baggage claim</span>—</div>
     </div>
 
     <div class="inair">
-      <strong>🛬 Landed at ISP</strong>
-      We were in the air 10:58 PM – 1:10 AM ET. Landed on runway 24 at <strong>1:10 AM</strong>; estimated gate arrival <strong>1:15 AM at ISP, Gate A5</strong>.
+      <strong>✈️ Ready for the next trip</strong>
+      Load a flight and this tab tracks it live, in this same layout.
     </div>
   </section>
 
   <section class="pickup" aria-label="Pickup drive times">
-    <h2>🚗 Pickup drive — home ↔ ISP</h2>
+    <h2>🚗 Pickup drive</h2>
     <div class="drive-grid">
       <div class="drive-box">
         <div class="drive-label">Pickup drive from home</div>
-        <div class="drive-time">~28 min <span>· 19 miles</span></div>
+        <div class="drive-time">—</div>
         <div class="drive-detail">
-          <span class="route-line">57 Vermont St, Melville → Long Island MacArthur (ISP)</span><br />
-          Leave by <strong>12:47 AM</strong> to be at ISP for the 1:15 AM estimated gate arrival
+          <span class="route-line">Home → arrival airport</span><br />
+          Drive time and leave-by time will appear here once a flight is loaded.
         </div>
       </div>
       <div class="drive-box">
         <div class="drive-label">Ride home</div>
-        <div class="drive-time">~28 min <span>· 19 miles</span></div>
+        <div class="drive-time">—</div>
         <div class="drive-detail">
-          <span class="route-line">Long Island MacArthur (ISP) → 57 Vermont St, Melville</span><br />
-          Home around <strong>1:57 AM</strong> after pickup &amp; bags
+          <span class="route-line">Arrival airport → home</span><br />
+          Drive time and home-by time will appear here once a flight is loaded.
         </div>
       </div>
     </div>
-    <p class="drive-note">Drive times checked 1:11 AM ET with current traffic — about the same both ways late at night.</p>
+    <p class="drive-note">Drive times are checked live with traffic once a flight is being tracked.</p>
   </section>
 
+  </section><!-- /panel-flight -->
+
   <footer>
-    <p>Last checked <span id="lastUpdatedFooter">Sat Dec 19, 2026 at 1:11 AM ET</span> · Source: FlightAware<br />
+    <p>Last checked <span id="lastUpdatedFooter">—</span> · Source: FlightAware<br />
     This page auto-refreshes every 5 minutes · <span class="clock" id="nowET"></span><br />
-    Flight landed at 1:10 AM ET — estimated gate arrival 1:15 AM at Gate A5.</p>
+    No flight is currently being tracked.</p>
   </footer>
 
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
-  /* ===== Plane position — the 5-minute watch updates ONLY these two values ===== */
-  var PLANE_LAT = 40.80285;
-  var PLANE_LON = -73.09379;
-  /* ============================================================================ */
+  /* ===== Tab switching — future apps get a button + panel and just work ===== */
+  (function(){
+    var btns = document.querySelectorAll('.tab-btn[data-tab]');
+    btns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        btns.forEach(function(b){
+          var on = b === btn;
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+          var panel = document.getElementById(b.getAttribute('data-tab'));
+          if (panel) panel.hidden = !on;
+        });
+      });
+    });
+  })();
+</script>
+<script>
+  /* ===== Plane position — the flight watch updates ONLY these values ===== */
+  var HAS_FLIGHT = false;
+  var PLANE_LAT = 40.7952;
+  var PLANE_LON = -73.1002;
+  /* ====================================================================== */
   (function(){
     var toggle = document.getElementById('mapToggle');
     var panel = document.getElementById('mapPanel');
@@ -297,13 +337,15 @@
         maxZoom: 19,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
       }).addTo(map);
-      var planeIcon = L.divIcon({
-        className: 'swa-plane-icon',
-        html: '<div class="swa-plane"><span class="glyph" aria-hidden="true">✈</span><span class="heart" aria-hidden="true"><span class="h-red">♥</span><span class="h-yellow">♥</span></span></div>',
-        iconSize: [44, 44],
-        iconAnchor: [22, 22]
-      });
-      L.marker([PLANE_LAT, PLANE_LON], { icon: planeIcon, title: 'N290WN — on the ground at ISP after landing as WN 3342' }).addTo(map);
+      if (HAS_FLIGHT){
+        var planeIcon = L.divIcon({
+          className: 'swa-plane-icon',
+          html: '<div class="swa-plane"><span class="glyph" aria-hidden="true">✈</span><span class="heart" aria-hidden="true"><span class="h-red">♥</span><span class="h-yellow">♥</span></span></div>',
+          iconSize: [44, 44],
+          iconAnchor: [22, 22]
+        });
+        L.marker([PLANE_LAT, PLANE_LON], { icon: planeIcon, title: 'Your plane' }).addTo(map);
+      }
     }
     toggle.addEventListener('click', function(){
       var opening = panel.hidden;
