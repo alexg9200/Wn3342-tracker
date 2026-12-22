@@ -95,6 +95,9 @@
   .fy-tsa-note{ font-size:13px; color:var(--fy-muted); margin:12px 0 0; text-align:center; }
   .fy-tsa-note a{ color:var(--fy-accent); }
 
+  /* Weather */
+  .fy-wx-value{ font-size:15px; font-weight:600; line-height:1.5; }
+
   /* Timeline */
   .fy-tl{ list-style:none; margin:0; padding:0; }
   .fy-tl li{ position:relative; display:grid; grid-template-columns:1fr auto; gap:4px 14px; padding:11px 0 11px 26px; }
@@ -231,6 +234,22 @@
       <p class="fy-tsa-note"><span id="tsaChecked">Checked Tue Dec 22, 2026 at 6:03 PM ET</span> · Live times from the Port Authority feed on <a href="https://www.laguardiaairport.com/" target="_blank" rel="noopener">laguardiaairport.com</a></p>
     </div>
 
+    <!-- Weather -->
+    <div class="fy-card" aria-label="Weather at departure and arrival on Thu Dec 24">
+      <p class="fy-eyebrow">Weather — Thu, Dec 24</p>
+      <div class="fy-tsa-grid">
+        <div class="fy-tsa-cell">
+          <p class="tsa-label">LGA — Departure</p>
+          <div class="fy-wx-value" id="wxLga">🌧️ Rain &amp; wind · High 63°F<br />Rain 100% (~1.4 in) · Wind S 29 mph<br />Wind Advisory in effect Thu</div>
+        </div>
+        <div class="fy-tsa-cell">
+          <p class="tsa-label">FLL — Arrival</p>
+          <div class="fy-wx-value" id="wxFll">⛅ Partly cloudy · High 84°F<br />Rain 20% · Wind S 15 mph<br />Evening thunderstorms possible</div>
+        </div>
+      </div>
+      <p class="fy-tsa-note"><span id="wxChecked">Forecast checked Tue Dec 22, 2026</span> · Source: weather.com</p>
+    </div>
+
     <!-- Timeline -->
     <div class="fy-card">
       <p class="fy-eyebrow">Timeline</p>
@@ -293,7 +312,7 @@
       <p>Drive from home — <strong>57 Vermont St, Melville</strong> — to LaGuardia (LGA) is about <strong>50 min · 32 miles</strong>. Leaving by 11:30 AM gets you there about <strong>1½ hours before</strong> the 2:13 PM departure. It's Christmas Eve — holiday traffic can run longer, so recheck before you head out.</p>
     </div>
 
-    <p class="fy-updated" role="status"><span aria-hidden="true">🕒</span> Last updated <strong id="lastUpdated">Tue Dec 22, 2026 at 6:17 PM ET</strong></p>
+    <p class="fy-updated" role="status"><span aria-hidden="true">🕒</span> Last updated <strong id="lastUpdated">Tue Dec 22, 2026 at 6:34 PM ET</strong></p>
 
   </div>
   </section><!-- /panel-flight -->
