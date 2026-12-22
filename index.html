@@ -169,45 +169,45 @@
 
   <section class="tab-panel" id="panel-flight" role="tabpanel" aria-labelledby="tab-flight">
 
-  <h1>Flight <span class="flightno">Tracker</span></h1>
-  <p class="sub">No flight loaded right now — this tab is ready for the next trip.</p>
+  <h1>American Airlines <span class="flightno">AA 1315</span></h1>
+  <p class="sub">Thu, Dec 24, 2026 · New York LaGuardia (LGA) → Fort Lauderdale (FLL) · Nonstop</p>
 
-  <div class="eta-top" role="status" aria-label="No flight is currently being tracked">
+  <div class="eta-top" role="status" aria-label="Departs LaGuardia (LGA) on Thu Dec 24 at 2:13 PM ET">
     <div>
-      <p class="eta-label">✈️ Next flight</p>
-      <div class="eta-time">TBA</div>
-      <p class="eta-sub">Route, times, gates and baggage will appear here once a flight is loaded.</p>
+      <p class="eta-label">✈️ Departs LaGuardia (LGA):</p>
+      <div class="eta-time">2:13 PM <span>ET</span></div>
+      <p class="eta-sub">Thu, Dec 24 · Arrives Fort Lauderdale (FLL) 5:23 PM ET · Terminal B at LGA · Nonstop · 3 hrs 10 min</p>
     </div>
     <div class="eta-side">
-      <span class="eta-delay" style="color:var(--blue-dark)">Not scheduled yet</span>
+      <span class="eta-delay" style="color:var(--blue-dark)">Scheduled</span>
     </div>
     <div class="eta-progress-wrap">
-      <p class="eta-progress-text">0% of flight completed <span>· waiting for the next trip</span></p>
+      <p class="eta-progress-text">0% of flight completed <span>· not departed yet</span></p>
       <div class="eta-progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Flight progress: 0 percent complete"><div class="fill" style="width:0%"></div></div>
     </div>
     <div class="eta-countdown">
-      <span class="cd-label">✈️ Countdown</span>
-      <span class="cd-value">—</span>
+      <span class="cd-label">✈️ Departs</span>
+      <span class="cd-value">Thu, Dec 24 · 2:13 PM ET</span>
     </div>
   </div>
 
-  <p class="updated-bar" role="status"><span class="clock-ic" aria-hidden="true">🕒</span> Last updated <strong id="lastUpdated">—</strong></p>
+  <p class="updated-bar" role="status"><span class="clock-ic" aria-hidden="true">🕒</span> Last updated <strong id="lastUpdated">Tue Dec 22, 2026 at 6:04 PM ET</strong></p>
 
   <div class="banner" role="status">
     <div class="dot" aria-hidden="true"></div>
     <div>
-      <h2>No flight is being tracked right now</h2>
-      <p>When the next trip is booked, this tab will track it live — departure and arrival times, delays, gates, baggage claim, and pickup drives — in this same format.</p>
+      <h2>AA 1315 is scheduled — LaGuardia to Fort Lauderdale on Thu, Dec 24</h2>
+      <p>American Airlines flight AA 1315 departs New York LaGuardia (LGA), Terminal B, at <strong>2:13 PM ET</strong> on Thu, Dec 24, 2026 and arrives at Fort Lauderdale (FLL), Terminal 3, at <strong>5:23 PM ET</strong>. Gates are not assigned yet.</p>
     </div>
   </div>
 
   <div class="nowstrip" role="status" aria-label="Where the plane is now">
     <h2>Where the plane is now</h2>
-    <p class="status">✈️ No flight loaded</p>
-    <p class="detail">Once a flight is loaded, this strip shows where the plane is, what it is doing, and how far along the flight is.</p>
+    <p class="status">✈️ AA 1315 — scheduled, not departed yet</p>
+    <p class="detail">The plane (Airbus A321) is scheduled to fly as <strong>AA 1315</strong> on Thu, Dec 24: gate departure <strong>2:13 PM ET</strong> from LaGuardia (LGA) Terminal B, arrival <strong>5:23 PM ET</strong> at Fort Lauderdale (FLL) Terminal 3 — status <strong>Scheduled</strong>.</p>
     <div class="progress" aria-hidden="true"><div class="fill" style="width:0%"></div></div>
-    <div class="progress-labels" aria-hidden="true"><span>Departure</span><span>Not started</span><span>Arrival</span></div>
-    <p class="links">Tracking links will appear here once a flight is loaded.</p>
+    <div class="progress-labels" aria-hidden="true"><span>LaGuardia (LGA)</span><span>Not started</span><span>Fort Lauderdale (FLL)</span></div>
+    <p class="links">Track our flight: <a href="https://www.flightaware.com/live/flight/AAL1315" target="_blank" rel="noopener"><strong>FlightAware</strong></a> · <a href="https://www.flightradar24.com/data/flights/aa1315" target="_blank" rel="noopener"><strong>Flightradar24</strong></a></p>
   </div>
 
   <div class="livemap" aria-label="Live map of the plane">
@@ -218,77 +218,77 @@
     </button>
     <div class="map-panel" id="mapPanel" hidden>
       <div class="frame">
-        <div id="map" role="img" aria-label="Map — the plane's live position will appear here once a flight is loaded"></div>
+        <div id="map" role="img" aria-label="Map — AA 1315 departs Thu, Dec 24; the plane's live position will appear here once it is airborne"></div>
       </div>
-      <p class="caption"><strong>No flight loaded:</strong> the live map will show the plane here once a flight is being tracked.</p>
+      <p class="caption"><strong>Not departed yet:</strong> the live map will show the plane once AA 1315 is airborne on Thu, Dec 24.</p>
     </div>
   </div>
 
   <section class="card" aria-label="Flight details">
     <div class="route">
       <div class="airport">
-        <div class="code">TBD</div>
-        <div class="city">Departure city</div>
+        <div class="code">LGA</div>
+        <div class="city">New York LaGuardia, NY</div>
       </div>
       <div class="plane-track" aria-hidden="true">
         <div class="line"></div>
-        <div class="dur">Flight time TBA</div>
+        <div class="dur">3 hrs 10 min scheduled</div>
       </div>
       <div class="airport">
-        <div class="code">TBD</div>
-        <div class="city">Arrival city</div>
+        <div class="code">FLL</div>
+        <div class="city">Fort Lauderdale, FL</div>
       </div>
     </div>
 
     <div class="times">
       <div class="timebox">
-        <div class="label">Departs</div>
-        <div class="est">TBA</div>
-        <div class="was">Scheduled departure will appear here once a flight is loaded.</div>
+        <div class="label">Departs LGA</div>
+        <div class="est">2:13 PM</div>
+        <div class="was">Scheduled gate departure · Thu, Dec 24, 2026 · Terminal B</div>
       </div>
       <div class="timebox">
-        <div class="label">Arrives</div>
-        <div class="est">TBA</div>
-        <div class="was">Scheduled arrival will appear here once a flight is loaded.</div>
+        <div class="label">Arrives FLL</div>
+        <div class="est">5:23 PM</div>
+        <div class="was">Scheduled gate arrival · Thu, Dec 24, 2026 · Terminal 3</div>
       </div>
     </div>
 
     <div class="facts">
-      <div><span>Departure gate</span>—</div>
-      <div><span>Arrival gate</span>—</div>
-      <div><span>Passengers</span>—</div>
-      <div><span>Plane</span>—</div>
-      <div><span>Status</span>No flight loaded</div>
-      <div><span>Baggage claim</span>—</div>
+      <div><span>Departure gate — LGA</span>Not assigned yet</div>
+      <div><span>Arrival gate — FLL</span>Not assigned yet</div>
+      <div><span>Passengers</span>Alex</div>
+      <div><span>Plane</span>Airbus A321</div>
+      <div><span>Status</span>Scheduled</div>
+      <div><span>Baggage claim — FLL</span>—</div>
     </div>
 
     <div class="inair">
-      <strong>✈️ Ready for the next trip</strong>
-      Load a flight and this tab tracks it live, in this same layout.
+      <strong>✈️ Scheduled — not departed yet</strong>
+      AA 1315 leaves LaGuardia at <strong>2:13 PM ET</strong> on Thu, Dec 24 and lands in Fort Lauderdale at <strong>5:23 PM ET</strong>.
     </div>
   </section>
 
-  <section class="pickup" aria-label="Pickup drive times">
-    <h2>🚗 Pickup drive</h2>
+  <section class="pickup" aria-label="Drive to the airport">
+    <h2>🚗 Drive to LaGuardia</h2>
     <div class="drive-grid">
       <div class="drive-box">
-        <div class="drive-label">Pickup drive from home</div>
-        <div class="drive-time">—</div>
+        <div class="drive-label">Drive to the airport</div>
+        <div class="drive-time">~50 min <span>· 32 miles</span></div>
         <div class="drive-detail">
-          <span class="route-line">Home → arrival airport</span><br />
-          Drive time and leave-by time will appear here once a flight is loaded.
+          <span class="route-line">57 Vermont St, Melville → LaGuardia (LGA)</span><br />
+          Leave by <strong>11:30 AM</strong> on Thu, Dec 24 to be at LGA about 1½ hours before the 2:13 PM departure
         </div>
       </div>
       <div class="drive-box">
         <div class="drive-label">Ride home</div>
-        <div class="drive-time">—</div>
+        <div class="drive-time">~50 min <span>· 32 miles</span></div>
         <div class="drive-detail">
-          <span class="route-line">Arrival airport → home</span><br />
-          Drive time and home-by time will appear here once a flight is loaded.
+          <span class="route-line">LaGuardia (LGA) → 57 Vermont St, Melville</span><br />
+          Same drive back after the trip
         </div>
       </div>
     </div>
-    <p class="drive-note">Drive times are checked live with traffic once a flight is being tracked.</p>
+    <p class="drive-note">Drive time is the typical midday figure, checked Tue Dec 22 — holiday traffic on Dec 24 can run longer, so recheck before leaving.</p>
   </section>
 
   </section><!-- /panel-flight -->
@@ -296,7 +296,7 @@
   <footer>
     <p>Last checked <span id="lastUpdatedFooter">—</span> · Source: FlightAware<br />
     <span class="clock" id="nowET"></span><br />
-    No flight is currently being tracked.</p>
+    American AA 1315 · LGA → FLL · Thu, Dec 24, 2026 · Departs 2:13 PM ET.</p>
   </footer>
 
 </main>
@@ -319,9 +319,9 @@
 </script>
 <script>
   /* ===== Plane position — the flight watch updates ONLY these values ===== */
-  var HAS_FLIGHT = false;
-  var PLANE_LAT = 40.7952;
-  var PLANE_LON = -73.1002;
+  var HAS_FLIGHT = true;
+  var PLANE_LAT = 40.7769;
+  var PLANE_LON = -73.8740;
   /* ====================================================================== */
   (function(){
     var toggle = document.getElementById('mapToggle');
