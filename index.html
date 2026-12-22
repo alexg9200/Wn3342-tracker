@@ -12,15 +12,13 @@
   body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
 
   :root{
-    --bg:#eef1f8; --card:#ffffff; --card2:#f7f8fc; --ink:#0e1a33; --muted:#5a657d; --line:#d9deeb;
-    --blue:#304cb2; --blue-dark:#1f357f; --red:#d5152a; --yellow:#ffbf27; --green:#0e7a3e; --green-bg:#e6f4ec;
-    --amber:#9a5b00; --amber-bg:#fff3d6; --shadow:0 6px 24px rgba(14,26,51,.08);
+    --bg:#eef1f8; --card:#ffffff; --ink:#0e1a33; --muted:#5a657d; --line:#d9deeb;
+    --blue:#304cb2; --shadow:0 6px 24px rgba(14,26,51,.08);
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#0a1020; --card:#141d38; --card2:#1a2547; --ink:#eef1ff; --muted:#a7b0c9; --line:#2a365e;
-      --blue:#7d97ff; --blue-dark:#a9bcff; --red:#ff5a6e; --yellow:#ffbf27; --green:#4ade80; --green-bg:#123524;
-      --amber:#ffcf6b; --amber-bg:#3a2d08; --shadow:0 6px 24px rgba(0,0,0,.35);
+      --bg:#0a1020; --card:#141d38; --ink:#eef1ff; --muted:#a7b0c9; --line:#2a365e;
+      --blue:#7d97ff; --shadow:0 6px 24px rgba(0,0,0,.35);
     }
   }
   *{box-sizing:border-box}
@@ -40,115 +38,108 @@
   @media (prefers-color-scheme: dark){ .tab-btn[aria-selected="true"]{ background:#22367a; border-color:#22367a; } }
   .tab-panel[hidden]{ display:none; }
 
-  h1{ font-size:34px; line-height:1.05; letter-spacing:-.02em; margin:0 0 10px; }
-  h1 .flightno{ color:var(--blue); white-space:nowrap; }
-  .sub{ font-size:19px; color:var(--muted); margin:0 0 18px; }
+  /* ===== Flighty-style flight panel (dark) ===== */
+  .fy{
+    --fy-bg:#0a1122; --fy-card:#141e33; --fy-card2:#1a2742; --fy-ink:#ffffff; --fy-muted:#8b98b4;
+    --fy-line:rgba(255,255,255,.09); --fy-accent:#4f8ff7; --fy-green:#34c759; --fy-green-bg:rgba(52,199,89,.16);
+    background:var(--fy-bg); color:var(--fy-ink); border-radius:26px; padding:20px 18px 22px;
+    font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    box-shadow:0 10px 34px rgba(4,10,26,.35);
+  }
+  .fy a{ color:var(--fy-accent); }
+  .fy-card{ background:var(--fy-card); border:1px solid var(--fy-line); border-radius:20px; padding:18px; margin:0 0 14px; }
+  .fy-card:last-child{ margin-bottom:0; }
+  .fy-eyebrow{ font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--fy-muted); margin:0 0 12px; }
 
-  /* ETA landing in Islip — very top */
-  .eta-top{ background:var(--blue); color:#fff; border-radius:18px; padding:18px 20px 16px; margin:0 0 12px; box-shadow:var(--shadow); display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
-  @media (prefers-color-scheme: dark){ .eta-top{ background:#22367a; } }
-  .eta-top .eta-label{ font-size:14px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; opacity:.92; margin:0 0 2px; }
-  .eta-top .eta-time{ font-size:52px; font-weight:800; line-height:1; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
-  .eta-top .eta-time span{ font-size:20px; font-weight:700; letter-spacing:0; opacity:.9; }
-  .eta-top .eta-sub{ font-size:16px; opacity:.95; margin-top:6px; }
-  .eta-top .eta-side{ text-align:right; flex:0 0 auto; }
-  .eta-top .eta-delay{ display:inline-block; background:#fff; color:#a30f22; font-size:14px; font-weight:800; border-radius:99px; padding:6px 12px; line-height:1.2; }
-  .eta-top .eta-was{ display:block; font-size:14px; opacity:.9; margin-top:8px; }
-  .eta-top .eta-countdown{ flex:1 1 100%; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.38); border-radius:12px; padding:10px 14px; margin-top:4px; }
-  .eta-top .eta-countdown .cd-label{ font-size:14px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; opacity:.95; }
-  .eta-top .eta-countdown .cd-value{ font-size:26px; font-weight:800; line-height:1.1; letter-spacing:-.01em; font-variant-numeric:tabular-nums; white-space:nowrap; }
-  .eta-top .eta-progress-wrap{ flex:1 1 100%; margin-top:4px; }
-  .eta-top .eta-progress-text{ font-size:17px; font-weight:800; margin:0 0 6px; }
-  .eta-top .eta-progress-text span{ font-weight:600; opacity:.92; }
-  .eta-top .eta-progress{ height:8px; background:rgba(255,255,255,.28); border-radius:99px; overflow:hidden; }
-  .eta-top .eta-progress .fill{ height:100%; width:35%; background:#fff; border-radius:99px; }
-  @media (max-width:520px){ .eta-top .eta-time{ font-size:44px; } .eta-top .eta-side{ text-align:left; } .eta-top .eta-countdown .cd-value{ font-size:23px; } }
+  /* Airline line + status pill */
+  .fy-airline{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 6px; }
+  .fy-airline .who{ font-size:16px; font-weight:600; color:var(--fy-ink); }
+  .fy-airline .who span{ color:var(--fy-muted); font-weight:500; }
+  .fy-pill{ flex:0 0 auto; display:inline-block; background:var(--fy-green-bg); color:var(--fy-green); font-size:13px; font-weight:700; border-radius:99px; padding:5px 12px; line-height:1.25; }
 
-  /* Last updated — top of page */
-  .updated-bar{ display:inline-flex; align-items:center; gap:8px; background:var(--card); border:1.5px solid var(--blue); border-radius:99px; padding:8px 16px; margin:0 0 16px; font-size:17px; box-shadow:var(--shadow); }
-  .updated-bar .clock-ic{ font-size:18px; line-height:1; }
-  .updated-bar strong{ color:var(--blue); font-variant-numeric:tabular-nums; }
+  /* Hero route */
+  .fy-hero{ padding:22px 18px 18px; }
+  .fy-route{ display:grid; grid-template-columns:1fr auto 1fr; align-items:start; gap:6px; }
+  .fy-airport{ min-width:0; }
+  .fy-airport.right{ text-align:right; }
+  .fy-code{ font-size:64px; font-weight:800; letter-spacing:-.03em; line-height:1; font-variant-numeric:tabular-nums; }
+  .fy-city{ font-size:14px; color:var(--fy-muted); margin-top:7px; line-height:1.3; }
+  .fy-track{ position:relative; min-width:86px; padding-top:30px; }
+  .fy-track .dots{ border-top:3px dotted rgba(255,255,255,.35); position:relative; margin:0 4px; }
+  .fy-track .dots::before, .fy-track .dots::after{ content:""; position:absolute; top:-6px; width:9px; height:9px; border-radius:50%; background:var(--fy-accent); }
+  .fy-track .dots::before{ left:-2px; }
+  .fy-track .dots::after{ right:-2px; }
+  .fy-track .glyph{ position:absolute; left:50%; top:-16px; transform:translateX(-50%) rotate(0deg); font-size:24px; color:#fff; background:var(--fy-card); padding:0 7px; }
+  .fy-track .dur{ text-align:center; font-size:12.5px; color:var(--fy-muted); margin-top:12px; white-space:nowrap; }
+  .fy-times{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:20px; }
+  .fy-time .t{ font-size:34px; font-weight:800; line-height:1.05; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .fy-time .t span{ font-size:17px; font-weight:700; color:var(--fy-muted); letter-spacing:0; }
+  .fy-time .d{ font-size:13.5px; color:var(--fy-muted); margin-top:3px; }
+  .fy-time.right{ text-align:right; }
+  .fy-progress{ margin-top:18px; }
+  .fy-progress .bar{ height:6px; background:rgba(255,255,255,.14); border-radius:99px; overflow:hidden; }
+  .fy-progress .fill{ height:100%; width:0%; background:var(--fy-accent); border-radius:99px; }
+  .fy-progress .lbls{ display:flex; justify-content:space-between; font-size:12.5px; font-weight:600; color:var(--fy-muted); margin-top:7px; }
 
-  /* Status banner */
-  .banner{ display:flex; gap:12px; align-items:flex-start; background:var(--amber-bg); border:1px solid var(--line); border-radius:16px; padding:16px; margin:0 0 16px; }
-  .banner .dot{ flex:0 0 auto; width:14px; height:14px; border-radius:50%; background:var(--yellow); margin-top:5px; box-shadow:0 0 0 5px rgba(255,191,39,.25); animation:pulse 2s infinite; }
-  @keyframes pulse{ 0%{box-shadow:0 0 0 0 rgba(255,191,39,.45)} 70%{box-shadow:0 0 0 9px rgba(255,191,39,0)} 100%{box-shadow:0 0 0 0 rgba(255,191,39,0)} }
-  @media (prefers-reduced-motion: reduce){ .banner .dot{ animation:none; } }
-  .banner h2{ font-size:21px; margin:0 0 4px; }
-  .banner p{ font-size:17px; margin:0; color:var(--ink); }
+  /* Countdown */
+  .fy-count{ text-align:center; padding:20px 18px; }
+  .fy-count .cd-label{ font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--fy-muted); margin:0 0 6px; }
+  .fy-count .cd-value{ font-size:30px; font-weight:800; line-height:1.15; letter-spacing:-.01em; font-variant-numeric:tabular-nums; }
+  .fy-count .cd-sub{ font-size:13.5px; color:var(--fy-muted); margin-top:6px; }
 
-  /* Where the plane is now */
-  .nowstrip{ background:var(--card); border:2px solid var(--blue); border-radius:16px; padding:16px; margin:0 0 16px; box-shadow:var(--shadow); }
-  .nowstrip h2{ font-size:15px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--blue); margin:0 0 6px; }
-  .nowstrip .status{ font-size:19px; font-weight:700; margin:0 0 4px; }
-  .nowstrip .detail{ font-size:16px; margin:0 0 12px; color:var(--ink); }
-  .nowstrip .progress{ height:10px; background:var(--line); border-radius:99px; overflow:hidden; margin:0 0 6px; }
-  .nowstrip .progress .fill{ height:100%; width:35%; background:var(--blue); border-radius:99px; }
-  .nowstrip .progress-labels{ display:flex; justify-content:space-between; font-size:13px; font-weight:700; color:var(--muted); margin:0 0 12px; }
-  .nowstrip .links{ font-size:16px; margin:0; }
+  /* Timeline */
+  .fy-tl{ list-style:none; margin:0; padding:0; }
+  .fy-tl li{ position:relative; display:grid; grid-template-columns:1fr auto; gap:4px 14px; padding:11px 0 11px 26px; }
+  .fy-tl li::before{ content:""; position:absolute; left:5px; top:19px; width:9px; height:9px; border-radius:50%; background:var(--fy-card); border:2.5px solid var(--fy-accent); }
+  .fy-tl li::after{ content:""; position:absolute; left:9px; top:34px; bottom:-8px; width:2px; background:var(--fy-line); }
+  .fy-tl li:last-child::after{ display:none; }
+  .fy-tl .what{ font-size:16px; font-weight:600; }
+  .fy-tl .when{ font-size:16px; font-weight:700; font-variant-numeric:tabular-nums; text-align:right; }
+  .fy-tl .where{ grid-column:1 / -1; font-size:13.5px; color:var(--fy-muted); }
 
-  /* Live map */
-  .livemap{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin:0 0 16px; box-shadow:var(--shadow); }
-  .livemap h2{ font-size:15px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--blue); margin:0 0 10px; }
-  .map-toggle{ display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; background:var(--blue); color:#fff; border:none; border-radius:12px; padding:14px 16px; font:inherit; font-size:17px; font-weight:700; cursor:pointer; min-height:52px; }
-  .map-toggle:active{ transform:scale(.99); }
-  .map-toggle .chev{ font-size:20px; line-height:1; transition:transform .2s ease; }
-  .map-toggle[aria-expanded="true"] .chev{ transform:rotate(180deg); }
-  @media (prefers-reduced-motion: reduce){ .map-toggle .chev{ transition:none; } }
-  .map-panel{ margin-top:12px; }
-  .map-panel[hidden]{ display:none; }
-  .livemap .frame{ border-radius:12px; overflow:hidden; border:1px solid var(--line); background:var(--card2); }
-  .livemap #map{ width:100%; height:320px; }
-  /* Southwest plane marker (Leaflet divIcon) */
+  /* Details grid */
+  .fy-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px 18px; }
+  .fy-grid div span{ display:block; font-size:12px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--fy-muted); margin-bottom:3px; }
+  .fy-grid div{ font-size:16.5px; font-weight:600; }
+
+  /* Map inside the dark panel */
+  .fy .map-toggle{ display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; background:var(--fy-accent); color:#fff; border:none; border-radius:12px; padding:14px 16px; font:inherit; font-size:16px; font-weight:700; cursor:pointer; min-height:52px; }
+  .fy .map-toggle:active{ transform:scale(.99); }
+  .fy .map-toggle .chev{ font-size:20px; line-height:1; transition:transform .2s ease; }
+  .fy .map-toggle[aria-expanded="true"] .chev{ transform:rotate(180deg); }
+  @media (prefers-reduced-motion: reduce){ .fy .map-toggle .chev{ transition:none; } }
+  .fy .map-panel{ margin-top:12px; }
+  .fy .map-panel[hidden]{ display:none; }
+  .fy .frame{ border-radius:12px; overflow:hidden; border:1px solid var(--fy-line); background:var(--fy-card2); }
+  .fy #map{ width:100%; height:320px; }
   .swa-plane-icon{ background:transparent; border:none; }
   .swa-plane{ position:relative; width:44px; height:44px; }
   .swa-plane .glyph{ position:absolute; inset:0; display:grid; place-items:center; font-size:34px; line-height:1; color:#304cb2; transform:rotate(26deg); text-shadow:0 0 3px #fff, 0 0 3px #fff, 0 0 6px #fff, 0 2px 6px rgba(14,26,51,.45); }
   .swa-plane .heart{ position:absolute; right:-1px; bottom:0; font-size:15px; line-height:1; text-shadow:0 0 3px #fff, 0 0 3px #fff, 0 1px 3px rgba(14,26,51,.4); }
   .swa-plane .heart .h-red{ color:#d5152a; }
   .swa-plane .heart .h-yellow{ color:#ffbf27; margin-left:-4px; }
-  .livemap .caption{ font-size:15px; color:var(--muted); margin:10px 0 0; line-height:1.5; }
-  .livemap .caption strong{ color:var(--ink); }
-  .livemap .caption a{ color:var(--blue); font-weight:700; white-space:nowrap; }
+  .fy .caption{ font-size:14px; color:var(--fy-muted); margin:10px 0 0; line-height:1.5; }
+  .fy .caption strong{ color:var(--fy-ink); }
 
-  /* Flight card */
-  .card{ background:var(--card); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); padding:20px; margin:0 0 16px; }
-  .route{ display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px; text-align:center; margin:6px 0 4px; }
-  .airport .code{ font-size:44px; font-weight:800; letter-spacing:-.03em; line-height:1; }
-  .airport .city{ font-size:15px; color:var(--muted); margin-top:6px; line-height:1.3; }
-  .plane-track{ min-width:74px; }
-  .plane-track .line{ height:3px; background:var(--line); border-radius:99px; position:relative; margin:0 2px; }
-  .plane-track .line::after{ content:"✈"; position:absolute; left:50%; top:50%; transform:translate(-50%,-58%); font-size:26px; color:var(--blue); background:var(--card); padding:0 6px; }
-  .plane-track .dur{ font-size:13px; color:var(--muted); margin-top:10px; white-space:nowrap; }
+  /* When to leave */
+  .fy-leave .big{ font-size:19px; font-weight:700; line-height:1.35; margin:0 0 8px; }
+  .fy-leave .big strong{ color:var(--fy-accent); }
+  .fy-leave p{ font-size:15px; color:var(--fy-muted); margin:0; line-height:1.55; }
+  .fy-leave p strong{ color:var(--fy-ink); }
 
-  .times{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
-  .timebox{ background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:14px; }
-  .timebox .label{ font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
-  .timebox .est{ font-size:30px; font-weight:800; line-height:1.1; margin:4px 0 2px; }
-  .timebox .was{ font-size:15px; color:var(--muted); }
-  .timebox .was s{ text-decoration-thickness:2px; }
-  .delay-pill{ display:inline-block; font-size:13px; font-weight:700; background:#fde8eb; color:#a30f22; border-radius:99px; padding:3px 9px; margin-top:8px; }
-  @media (prefers-color-scheme: dark){ .delay-pill{ background:#3d1420; color:#ff8a99; } }
+  /* Links + updated line */
+  .fy-links{ font-size:15.5px; margin:0 0 12px; }
+  .fy-links a{ font-weight:700; text-decoration:none; }
+  .fy-updated{ display:inline-flex; align-items:center; gap:8px; background:var(--fy-card); border:1px solid var(--fy-line); border-radius:99px; padding:7px 14px; font-size:14px; color:var(--fy-muted); }
+  .fy-updated strong{ color:var(--fy-ink); font-variant-numeric:tabular-nums; }
 
-  .facts{ display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; margin-top:18px; font-size:17px; }
-  .facts div span{ display:block; font-size:13px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
-  @media (max-width:460px){ .facts{ grid-template-columns:1fr 1fr; } .airport .code{ font-size:36px; } .timebox .est{ font-size:26px; } }
-
-  .inair{ margin-top:16px; background:var(--blue); color:#fff; border-radius:14px; padding:14px 16px; font-size:17px; }
-  .inair strong{ display:block; font-size:18px; margin-bottom:2px; }
-  @media (prefers-color-scheme: dark){ .inair{ background:#22367a; } }
-
-  /* Pickup drive */
-  .pickup{ background:var(--card); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); padding:20px; margin:0 0 16px; }
-  .pickup h2{ font-size:15px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--blue); margin:0 0 14px; }
-  .drive-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  @media (max-width:520px){ .drive-grid{ grid-template-columns:1fr; } }
-  .drive-box{ background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:14px; }
-  .drive-box .drive-label{ font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
-  .drive-box .drive-time{ font-size:32px; font-weight:800; line-height:1.1; margin:4px 0 4px; }
-  .drive-box .drive-time span{ font-size:16px; font-weight:700; color:var(--muted); }
-  .drive-box .drive-detail{ font-size:15px; color:var(--ink); line-height:1.45; }
-  .drive-box .drive-detail .route-line{ color:var(--muted); font-size:14px; }
-  .pickup .drive-note{ font-size:14px; color:var(--muted); margin:12px 0 0; line-height:1.5; }
+  @media (max-width:520px){
+    .fy{ padding:16px 12px 18px; }
+    .fy-code{ font-size:48px; }
+    .fy-track{ min-width:64px; padding-top:22px; }
+    .fy-time .t{ font-size:28px; }
+    .fy-count .cd-value{ font-size:24px; }
+  }
 
   footer{ margin-top:26px; font-size:15px; color:var(--muted); text-align:center; line-height:1.6; }
   footer .clock{ font-variant-numeric:tabular-nums; }
@@ -168,129 +159,119 @@
   </nav>
 
   <section class="tab-panel" id="panel-flight" role="tabpanel" aria-labelledby="tab-flight">
+  <div class="fy">
 
-  <h1>American Airlines <span class="flightno">AA 1315</span></h1>
-  <p class="sub">Thu, Dec 24, 2026 · New York LaGuardia (LGA) → Fort Lauderdale (FLL) · Nonstop</p>
-
-  <div class="eta-top" role="status" aria-label="Departs LaGuardia (LGA) on Thu Dec 24 at 2:13 PM ET">
-    <div>
-      <p class="eta-label">✈️ Departs LaGuardia (LGA):</p>
-      <div class="eta-time">2:13 PM <span>ET</span></div>
-      <p class="eta-sub">Thu, Dec 24 · Arrives Fort Lauderdale (FLL) 5:23 PM ET · Terminal B at LGA · Nonstop · 3 hrs 10 min</p>
+    <!-- Airline line -->
+    <div class="fy-airline">
+      <p class="who" style="margin:0">American Airlines <span>· AA 1315</span></p>
+      <span class="fy-pill">Scheduled</span>
     </div>
-    <div class="eta-side">
-      <span class="eta-delay" style="color:var(--blue-dark)">Scheduled</span>
-    </div>
-    <div class="eta-progress-wrap">
-      <p class="eta-progress-text">0% of flight completed <span>· not departed yet</span></p>
-      <div class="eta-progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Flight progress: 0 percent complete"><div class="fill" style="width:0%"></div></div>
-    </div>
-    <div class="eta-countdown">
-      <span class="cd-label">✈️ Departs</span>
-      <span class="cd-value">Thu, Dec 24 · 2:13 PM ET</span>
-    </div>
-  </div>
+    <p class="fy-links" style="margin-top:2px">Track live: <a href="https://www.flightaware.com/live/flight/AAL1315" target="_blank" rel="noopener">FlightAware</a> · <a href="https://www.flightradar24.com/data/flights/aa1315" target="_blank" rel="noopener">Flightradar24</a></p>
 
-  <p class="updated-bar" role="status"><span class="clock-ic" aria-hidden="true">🕒</span> Last updated <strong id="lastUpdated">Tue Dec 22, 2026 at 6:04 PM ET</strong></p>
-
-  <div class="banner" role="status">
-    <div class="dot" aria-hidden="true"></div>
-    <div>
-      <h2>AA 1315 is scheduled — LaGuardia to Fort Lauderdale on Thu, Dec 24</h2>
-      <p>American Airlines flight AA 1315 departs New York LaGuardia (LGA), Terminal B, at <strong>2:13 PM ET</strong> on Thu, Dec 24, 2026 and arrives at Fort Lauderdale (FLL), Terminal 3, at <strong>5:23 PM ET</strong>. Gates are not assigned yet.</p>
-    </div>
-  </div>
-
-  <div class="nowstrip" role="status" aria-label="Where the plane is now">
-    <h2>Where the plane is now</h2>
-    <p class="status">✈️ AA 1315 — scheduled, not departed yet</p>
-    <p class="detail">The plane (Airbus A321) is scheduled to fly as <strong>AA 1315</strong> on Thu, Dec 24: gate departure <strong>2:13 PM ET</strong> from LaGuardia (LGA) Terminal B, arrival <strong>5:23 PM ET</strong> at Fort Lauderdale (FLL) Terminal 3 — status <strong>Scheduled</strong>.</p>
-    <div class="progress" aria-hidden="true"><div class="fill" style="width:0%"></div></div>
-    <div class="progress-labels" aria-hidden="true"><span>LaGuardia (LGA)</span><span>Not started</span><span>Fort Lauderdale (FLL)</span></div>
-    <p class="links">Track our flight: <a href="https://www.flightaware.com/live/flight/AAL1315" target="_blank" rel="noopener"><strong>FlightAware</strong></a> · <a href="https://www.flightradar24.com/data/flights/aa1315" target="_blank" rel="noopener"><strong>Flightradar24</strong></a></p>
-  </div>
-
-  <div class="livemap" aria-label="Live map of the plane">
-    <h2>Live map</h2>
-    <button type="button" class="map-toggle" id="mapToggle" aria-expanded="false" aria-controls="mapPanel">
-      <span id="mapToggleLabel">Show live map</span>
-      <span class="chev" aria-hidden="true">▾</span>
-    </button>
-    <div class="map-panel" id="mapPanel" hidden>
-      <div class="frame">
-        <div id="map" role="img" aria-label="Map — AA 1315 departs Thu, Dec 24; the plane's live position will appear here once it is airborne"></div>
-      </div>
-      <p class="caption"><strong>Not departed yet:</strong> the live map will show the plane once AA 1315 is airborne on Thu, Dec 24.</p>
-    </div>
-  </div>
-
-  <section class="card" aria-label="Flight details">
-    <div class="route">
-      <div class="airport">
-        <div class="code">LGA</div>
-        <div class="city">New York LaGuardia, NY</div>
-      </div>
-      <div class="plane-track" aria-hidden="true">
-        <div class="line"></div>
-        <div class="dur">3 hrs 10 min scheduled</div>
-      </div>
-      <div class="airport">
-        <div class="code">FLL</div>
-        <div class="city">Fort Lauderdale, FL</div>
-      </div>
-    </div>
-
-    <div class="times">
-      <div class="timebox">
-        <div class="label">Departs LGA</div>
-        <div class="est">2:13 PM</div>
-        <div class="was">Scheduled gate departure · Thu, Dec 24, 2026 · Terminal B</div>
-      </div>
-      <div class="timebox">
-        <div class="label">Arrives FLL</div>
-        <div class="est">5:23 PM</div>
-        <div class="was">Scheduled gate arrival · Thu, Dec 24, 2026 · Terminal 3</div>
-      </div>
-    </div>
-
-    <div class="facts">
-      <div><span>Departure gate — LGA</span>Not assigned yet</div>
-      <div><span>Arrival gate — FLL</span>Not assigned yet</div>
-      <div><span>Passengers</span>Alex</div>
-      <div><span>Plane</span>Airbus A321</div>
-      <div><span>Status</span>Scheduled</div>
-      <div><span>Baggage claim — FLL</span>—</div>
-    </div>
-
-    <div class="inair">
-      <strong>✈️ Scheduled — not departed yet</strong>
-      AA 1315 leaves LaGuardia at <strong>2:13 PM ET</strong> on Thu, Dec 24 and lands in Fort Lauderdale at <strong>5:23 PM ET</strong>.
-    </div>
-  </section>
-
-  <section class="pickup" aria-label="Drive to the airport">
-    <h2>🚗 Drive to LaGuardia</h2>
-    <div class="drive-grid">
-      <div class="drive-box">
-        <div class="drive-label">Drive to the airport</div>
-        <div class="drive-time">~50 min <span>· 32 miles</span></div>
-        <div class="drive-detail">
-          <span class="route-line">57 Vermont St, Melville → LaGuardia (LGA)</span><br />
-          Leave by <strong>11:30 AM</strong> on Thu, Dec 24 to be at LGA about 1½ hours before the 2:13 PM departure
+    <!-- Hero route -->
+    <div class="fy-card fy-hero" role="status" aria-label="AA 1315 departs LaGuardia (LGA) on Thu Dec 24 at 2:13 PM ET, arrives Fort Lauderdale (FLL) at 5:23 PM ET">
+      <div class="fy-route">
+        <div class="fy-airport">
+          <div class="fy-code">LGA</div>
+          <div class="fy-city">New York LaGuardia</div>
+        </div>
+        <div class="fy-track" aria-hidden="true">
+          <div class="dots"><span class="glyph">✈</span></div>
+          <div class="dur">3 hrs 10 min · Nonstop</div>
+        </div>
+        <div class="fy-airport right">
+          <div class="fy-code">FLL</div>
+          <div class="fy-city">Fort Lauderdale</div>
         </div>
       </div>
-      <div class="drive-box">
-        <div class="drive-label">Ride home</div>
-        <div class="drive-time">~50 min <span>· 32 miles</span></div>
-        <div class="drive-detail">
-          <span class="route-line">LaGuardia (LGA) → 57 Vermont St, Melville</span><br />
-          Same drive back after the trip
+      <div class="fy-times">
+        <div class="fy-time">
+          <div class="t">2:13 <span>PM</span></div>
+          <div class="d">Thu, Dec 24 · Departs LGA</div>
+        </div>
+        <div class="fy-time right">
+          <div class="t">5:23 <span>PM</span></div>
+          <div class="d">Thu, Dec 24 · Arrives FLL</div>
         </div>
       </div>
+      <div class="fy-progress">
+        <div class="bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Flight progress: 0 percent complete"><div class="fill" style="width:0%"></div></div>
+        <div class="lbls" aria-hidden="true"><span>LGA</span><span>Not departed yet</span><span>FLL</span></div>
+      </div>
     </div>
-    <p class="drive-note">Drive time is the typical midday figure, checked Tue Dec 22 — holiday traffic on Dec 24 can run longer, so recheck before leaving.</p>
-  </section>
 
+    <!-- Countdown -->
+    <div class="fy-card fy-count" role="status" aria-label="Countdown to departure">
+      <p class="cd-label" id="countdownLabel">Departs in</p>
+      <div class="cd-value" id="countdownValue">—</div>
+      <p class="cd-sub">Thu, Dec 24, 2026 · 2:13 PM ET from LaGuardia (LGA)</p>
+    </div>
+
+    <!-- Timeline -->
+    <div class="fy-card">
+      <p class="fy-eyebrow">Timeline</p>
+      <ul class="fy-tl">
+        <li>
+          <span class="what">Scheduled Departure</span>
+          <span class="when">2:13 PM</span>
+          <span class="where">LGA · Terminal B · Gate —</span>
+        </li>
+        <li>
+          <span class="what">Takeoff</span>
+          <span class="when">—</span>
+          <span class="where">Scheduled — not departed yet</span>
+        </li>
+        <li>
+          <span class="what">Landing</span>
+          <span class="when">—</span>
+          <span class="where">Scheduled — not departed yet</span>
+        </li>
+        <li>
+          <span class="what">Arrival</span>
+          <span class="when">5:23 PM</span>
+          <span class="where">FLL · Terminal 3 · Gate — · Baggage —</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Details -->
+    <div class="fy-card">
+      <p class="fy-eyebrow">Flight Details</p>
+      <div class="fy-grid">
+        <div><span>Aircraft</span>Airbus A321</div>
+        <div><span>Duration</span>3 hrs 10 min</div>
+        <div><span>Distance</span>1,079 mi</div>
+        <div><span>Passengers</span>Alex</div>
+        <div><span>Status</span>Scheduled</div>
+        <div><span>Route</span>Nonstop</div>
+      </div>
+    </div>
+
+    <!-- Live map -->
+    <div class="fy-card" aria-label="Live map of the plane">
+      <p class="fy-eyebrow">Live Map</p>
+      <button type="button" class="map-toggle" id="mapToggle" aria-expanded="false" aria-controls="mapPanel">
+        <span id="mapToggleLabel">Show live map</span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="map-panel" id="mapPanel" hidden>
+        <div class="frame">
+          <div id="map" role="img" aria-label="Map — AA 1315 departs Thu, Dec 24; the plane's live position will appear here once it is airborne"></div>
+        </div>
+        <p class="caption"><strong>Not departed yet:</strong> the live map will show the plane once AA 1315 is airborne on Thu, Dec 24.</p>
+      </div>
+    </div>
+
+    <!-- When to leave -->
+    <div class="fy-card fy-leave">
+      <p class="fy-eyebrow">When to Leave</p>
+      <p class="big">Leave by <strong>11:30 AM</strong> on Thu, Dec 24</p>
+      <p>Drive from home — <strong>57 Vermont St, Melville</strong> — to LaGuardia (LGA) is about <strong>50 min · 32 miles</strong>. Leaving by 11:30 AM gets you there about <strong>1½ hours before</strong> the 2:13 PM departure. It's Christmas Eve — holiday traffic can run longer, so recheck before you head out.</p>
+    </div>
+
+    <p class="fy-updated" role="status"><span aria-hidden="true">🕒</span> Last updated <strong id="lastUpdated">Tue Dec 22, 2026 at 6:08 PM ET</strong></p>
+
+  </div>
   </section><!-- /panel-flight -->
 
   <footer>
@@ -356,6 +337,43 @@
         if (map) setTimeout(function(){ map.invalidateSize(); }, 50);
       }
     });
+  })();
+</script>
+<script>
+  /* ===== Countdown to departure, then to arrival (absolute instants, ET) ===== */
+  (function(){
+    var label = document.getElementById('countdownLabel');
+    var value = document.getElementById('countdownValue');
+    if (!label || !value) return;
+    var DEPARTS = new Date('2026-12-24T14:13:00-05:00').getTime();
+    var ARRIVES = new Date('2026-12-24T17:23:00-05:00').getTime();
+    function pad(n){ return (n < 10 ? '0' : '') + n; }
+    function fmt(ms){
+      var s = Math.max(0, Math.floor(ms / 1000));
+      var d = Math.floor(s / 86400); s -= d * 86400;
+      var h = Math.floor(s / 3600); s -= h * 3600;
+      var m = Math.floor(s / 60); var sec = s - m * 60;
+      var parts = [];
+      if (d > 0) parts.push(d + (d === 1 ? ' day' : ' days'));
+      parts.push(h + ' hrs');
+      parts.push(m + ' min');
+      parts.push(pad(sec) + ' sec');
+      return parts.join(' ');
+    }
+    function tick(){
+      var now = Date.now();
+      if (now < DEPARTS){
+        label.textContent = 'Departs in';
+        value.textContent = fmt(DEPARTS - now);
+      } else if (now < ARRIVES){
+        label.textContent = 'Arrives in';
+        value.textContent = fmt(ARRIVES - now);
+      } else {
+        label.textContent = 'Status';
+        value.textContent = 'Landed';
+      }
+    }
+    tick(); setInterval(tick, 1000);
   })();
 </script>
 <script>
