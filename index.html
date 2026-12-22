@@ -6,7 +6,10 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-<title>Alex Greenberg · Flight Tracker</title>
+<title>Flight Tracker</title>
+<meta property="og:title" content="Flight Tracker" />
+<meta property="og:description" content="Live flight status, countdown, TSA wait times and weather." />
+<meta name="twitter:title" content="Flight Tracker" />
 <style>
   button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
   body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -97,6 +100,12 @@
 
   /* Weather */
   .fy-wx-value{ font-size:15px; font-weight:600; line-height:1.5; }
+  .fy-hours{ max-height:340px; overflow-y:auto; border-radius:12px; }
+  .fy-hours table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  .fy-hours th{ position:sticky; top:0; background:var(--fy-card2); color:var(--fy-muted); text-align:left; font-size:11px; letter-spacing:.08em; text-transform:uppercase; padding:8px 10px; }
+  .fy-hours td{ padding:7px 10px; border-top:1px solid var(--fy-line); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .fy-hours td.c{ white-space:normal; }
+  .fy-inbound-note{ font-size:13.5px; color:var(--fy-muted); margin:10px 0 0; }
 
   /* Timeline */
   .fy-tl{ list-style:none; margin:0; padding:0; }
@@ -218,6 +227,18 @@
       <p class="cd-sub">Thu, Dec 24, 2026 · 2:13 PM ET from LaGuardia (LGA)</p>
     </div>
 
+    <!-- Your plane (inbound aircraft) -->
+    <div class="fy-card" aria-label="Inbound aircraft tracking">
+      <p class="fy-eyebrow">Your plane — N180US · Airbus A321</p>
+      <ul class="fy-tl" id="inboundChain">
+        <li><span><strong>AA 1171</strong> · Miami (MIA) → LaGuardia (LGA)</span><span>Wed 7:40 PM → 10:53 PM · Gate B22 · Scheduled</span></li>
+        <li><span><strong>AA 3090</strong> · LaGuardia (LGA) → New Orleans (MSY)</span><span>Thu 6:00 AM → 8:27 AM CT · Scheduled</span></li>
+        <li><span><strong>AA 3090</strong> · New Orleans (MSY) → LaGuardia (LGA)</span><span>Thu 9:17 AM CT → 1:15 PM · Terminal B · Scheduled</span></li>
+        <li><span><strong>AA 1315</strong> · LaGuardia (LGA) → Fort Lauderdale (FLL)</span><span>Thu 2:13 PM → 5:23 PM · Your flight</span></li>
+      </ul>
+      <p class="fy-inbound-note" id="inboundNote">The plane lands at LGA at 1:15 PM — 58 minutes before your 2:13 PM departure. Any delay on these legs eats into that turnaround.</p>
+    </div>
+
     <!-- TSA security wait times -->
     <div class="fy-card" aria-label="TSA security wait times at LaGuardia Terminal B">
       <p class="fy-eyebrow">Security — LaGuardia Terminal B</p>
@@ -248,6 +269,43 @@
         </div>
       </div>
       <p class="fy-tsa-note"><span id="wxChecked">Forecast checked Tue Dec 22, 2026</span> · Source: weather.com</p>
+    </div>
+
+    <!-- Hour-by-hour weather, LGA -->
+    <div class="fy-card" aria-label="Hour by hour weather at LaGuardia on Thu Dec 24">
+      <p class="fy-eyebrow">Hour by hour — LGA · Thu, Dec 24</p>
+      <div class="fy-hours">
+        <table>
+          <thead><tr><th>Time</th><th>Conditions</th><th>Temp</th><th>Precip</th><th>Wind</th></tr></thead>
+          <tbody id="wxHourly">
+          <tr><td>12 AM</td><td class="c">Rain/Wind</td><td>59°</td><td>83% · 0.04 in</td><td>21 mph SSE</td></tr>
+          <tr><td>1 AM</td><td class="c">Rain/Wind</td><td>59°</td><td>88% · 0.05 in</td><td>21 mph SSE</td></tr>
+          <tr><td>2 AM</td><td class="c">Rain/Wind</td><td>60°</td><td>99% · 0.08 in</td><td>22 mph SSE</td></tr>
+          <tr><td>3 AM</td><td class="c">Rain/Wind</td><td>60°</td><td>99% · 0.11 in</td><td>26 mph SSE</td></tr>
+          <tr><td>4 AM</td><td class="c">Rain/Wind</td><td>60°</td><td>100% · 0.11 in</td><td>26 mph SSE</td></tr>
+          <tr><td>5 AM</td><td class="c">Rain/Wind</td><td>60°</td><td>100% · 0.14 in</td><td>26 mph SSE</td></tr>
+          <tr><td>6 AM</td><td class="c">Rain/Wind</td><td>60°</td><td>100% · 0.16 in</td><td>27 mph SSE</td></tr>
+          <tr><td>7 AM</td><td class="c">Rain/Wind</td><td>60°</td><td>100% · 0.18 in</td><td>27 mph SSE</td></tr>
+          <tr><td>8 AM</td><td class="c">Rain/Wind</td><td>61°</td><td>100% · 0.24 in</td><td>27 mph SSE</td></tr>
+          <tr><td>9 AM</td><td class="c">Rain/Wind</td><td>62°</td><td>98% · 0.12 in</td><td>29 mph SSE</td></tr>
+          <tr><td>10 AM</td><td class="c">Rain/Wind</td><td>62°</td><td>98% · 0.12 in</td><td>28 mph SSE</td></tr>
+          <tr><td>11 AM</td><td class="c">Rain/Wind</td><td>63°</td><td>71% · 0.12 in</td><td>28 mph S</td></tr>
+          <tr><td>12 PM</td><td class="c">Rain/Wind</td><td>63°</td><td>76% · 0.13 in</td><td>26 mph S</td></tr>
+          <tr><td>1 PM</td><td class="c">Rain/Wind</td><td>62°</td><td>81% · 0.07 in</td><td>24 mph S</td></tr>
+          <tr><td>2 PM</td><td class="c">Rain/Wind</td><td>62°</td><td>72% · 0.07 in</td><td>22 mph S</td></tr>
+          <tr><td>3 PM</td><td class="c">Rain</td><td>62°</td><td>74% · 0.08 in</td><td>19 mph S</td></tr>
+          <tr><td>4 PM</td><td class="c">Showers</td><td>62°</td><td>50% · 0.03 in</td><td>17 mph S</td></tr>
+          <tr><td>5 PM</td><td class="c">Rain</td><td>61°</td><td>84% · 0.06 in</td><td>15 mph S</td></tr>
+          <tr><td>6 PM</td><td class="c">Rain</td><td>62°</td><td>84% · 0.08 in</td><td>14 mph S</td></tr>
+          <tr><td>7 PM</td><td class="c">Rain</td><td>61°</td><td>94% · 0.08 in</td><td>12 mph S</td></tr>
+          <tr><td>8 PM</td><td class="c">Rain</td><td>61°</td><td>100% · 0.09 in</td><td>12 mph SSW</td></tr>
+          <tr><td>9 PM</td><td class="c">Rain</td><td>60°</td><td>97% · 0.08 in</td><td>11 mph SW</td></tr>
+          <tr><td>10 PM</td><td class="c">Rain</td><td>59°</td><td>96% · 0.11 in</td><td>11 mph W</td></tr>
+          <tr><td>11 PM</td><td class="c">Rain</td><td>57°</td><td>98% · 0.10 in</td><td>12 mph W</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fy-tsa-note"><span id="wxHourlyChecked">Forecast checked Tue Dec 22, 2026</span> · Source: Weather Underground (Queens, NY)</p>
     </div>
 
     <!-- Timeline -->
@@ -282,6 +340,7 @@
       <p class="fy-eyebrow">Flight Details</p>
       <div class="fy-grid">
         <div><span>Aircraft</span>Airbus A321</div>
+        <div><span>Tail number</span>N180US</div>
         <div><span>Duration</span>3 hrs 10 min</div>
         <div><span>Distance</span>1,079 mi</div>
         <div><span>Passengers</span>Eugene &amp; Jodi</div>
@@ -312,7 +371,7 @@
       <p>Drive from home — <strong>57 Vermont St, Melville</strong> — to LaGuardia (LGA) is about <strong>50 min · 32 miles</strong>. Leaving by 11:30 AM gets you there about <strong>1½ hours before</strong> the 2:13 PM departure. It's Christmas Eve — holiday traffic can run longer, so recheck before you head out.</p>
     </div>
 
-    <p class="fy-updated" role="status"><span aria-hidden="true">🕒</span> Last updated <strong id="lastUpdated">Tue Dec 22, 2026 at 6:38 PM ET</strong></p>
+    <p class="fy-updated" role="status"><span aria-hidden="true">🕒</span> Last updated <strong id="lastUpdated">Tue Dec 22, 2026 at 6:39 PM ET</strong></p>
 
   </div>
   </section><!-- /panel-flight -->
