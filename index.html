@@ -87,6 +87,14 @@
   .fy-count .cd-value{ font-size:30px; font-weight:800; line-height:1.15; letter-spacing:-.01em; font-variant-numeric:tabular-nums; }
   .fy-count .cd-sub{ font-size:13.5px; color:var(--fy-muted); margin-top:6px; }
 
+  /* TSA security waits */
+  .fy-tsa-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .fy-tsa-cell{ background:var(--fy-card2); border-radius:14px; padding:12px 14px; text-align:center; }
+  .fy-tsa-cell .tsa-label{ font-size:11.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--fy-muted); margin:0 0 4px; }
+  .fy-tsa-cell .tsa-value{ font-size:26px; font-weight:800; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .fy-tsa-note{ font-size:13px; color:var(--fy-muted); margin:12px 0 0; text-align:center; }
+  .fy-tsa-note a{ color:var(--fy-accent); }
+
   /* Timeline */
   .fy-tl{ list-style:none; margin:0; padding:0; }
   .fy-tl li{ position:relative; display:grid; grid-template-columns:1fr auto; gap:4px 14px; padding:11px 0 11px 26px; }
@@ -207,6 +215,22 @@
       <p class="cd-sub">Thu, Dec 24, 2026 · 2:13 PM ET from LaGuardia (LGA)</p>
     </div>
 
+    <!-- TSA security wait times -->
+    <div class="fy-card" aria-label="TSA security wait times at LaGuardia Terminal B">
+      <p class="fy-eyebrow">Security — LaGuardia Terminal B</p>
+      <div class="fy-tsa-grid">
+        <div class="fy-tsa-cell">
+          <p class="tsa-label">Standard line</p>
+          <div class="tsa-value" id="tsaStandard">1 min</div>
+        </div>
+        <div class="fy-tsa-cell">
+          <p class="tsa-label">TSA PreCheck</p>
+          <div class="tsa-value" id="tsaPrecheck">2 min</div>
+        </div>
+      </div>
+      <p class="fy-tsa-note"><span id="tsaChecked">Checked Tue Dec 22, 2026 at 6:03 PM ET</span> · Live times from the Port Authority feed on <a href="https://www.laguardiaairport.com/" target="_blank" rel="noopener">laguardiaairport.com</a></p>
+    </div>
+
     <!-- Timeline -->
     <div class="fy-card">
       <p class="fy-eyebrow">Timeline</p>
@@ -269,7 +293,7 @@
       <p>Drive from home — <strong>57 Vermont St, Melville</strong> — to LaGuardia (LGA) is about <strong>50 min · 32 miles</strong>. Leaving by 11:30 AM gets you there about <strong>1½ hours before</strong> the 2:13 PM departure. It's Christmas Eve — holiday traffic can run longer, so recheck before you head out.</p>
     </div>
 
-    <p class="fy-updated" role="status"><span aria-hidden="true">🕒</span> Last updated <strong id="lastUpdated">Tue Dec 22, 2026 at 6:16 PM ET</strong></p>
+    <p class="fy-updated" role="status"><span aria-hidden="true">🕒</span> Last updated <strong id="lastUpdated">Tue Dec 22, 2026 at 6:17 PM ET</strong></p>
 
   </div>
   </section><!-- /panel-flight -->
