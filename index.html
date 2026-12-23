@@ -227,6 +227,22 @@
       <p class="cd-sub">Thu, Dec 24, 2026 · 2:13 PM ET from LaGuardia (LGA)</p>
     </div>
 
+    <!-- Estimated times (calculated live in the page) -->
+    <div class="fy-card" aria-label="Estimated departure and arrival times, calculated from the inbound aircraft">
+      <p class="fy-eyebrow">Estimated times — calculated live</p>
+      <div class="fy-times">
+        <div class="fy-time">
+          <div class="t" id="estDep">—</div>
+          <div class="d">Estimated departure · LGA</div>
+        </div>
+        <div class="fy-time right">
+          <div class="t" id="estArr">—</div>
+          <div class="d">Estimated arrival · FLL</div>
+        </div>
+      </div>
+      <p class="fy-inbound-note" id="estNote">Calculating…</p>
+    </div>
+
     <!-- Your plane (inbound aircraft) -->
     <div class="fy-card" aria-label="Inbound aircraft tracking">
       <p class="fy-eyebrow">Your plane — N180US · Airbus A321</p>
@@ -476,6 +492,78 @@
       }
     }
     tick(); setInterval(tick, 1000);
+  })();
+</script>
+<script>
+  /* ===== Live estimates: calculated in the page from the inbound aircraft =====
+     EST is refreshed by the tracker update jobs each run:
+       inboundArr = final inbound leg's estimated LGA arrival (ISO, ET offset)
+       faDepEst / faArrEst = FlightAware's estimated gate departure / arrival, or null
+       turnMin = typical A321 turnaround at LGA; boardMin = boarding starts this long before departure */
+  var EST = {
+    schedDep: '2026-12-24T14:13:00-05:00',
+    schedArr: '2026-12-24T17:23:00-05:00',
+    inboundArr: '2026-12-24T13:15:00-05:00',
+    faDepEst: null,
+    faArrEst: null,
+    turnMin: 50,
+    boardMin: 40
+  };
+  (function(){
+    var depEl = document.getElementById('estDep');
+    var arrEl = document.getElementById('estArr');
+    var noteEl = document.getElementById('estNote');
+    if (!depEl || !arrEl || !noteEl) return;
+    var MIN = 60000;
+    function fmtET(t){
+      return new Date(t).toLocaleString('en-US',{ timeZone:'America/New_York', hour:'numeric', minute:'2-digit', hour12:true });
+    }
+    function calc(){
+      var schedDep = new Date(EST.schedDep).getTime();
+      var schedArr = new Date(EST.schedArr).getTime();
+      var block = schedArr - schedDep;
+      var inbound = EST.inboundArr ? new Date(EST.inboundArr).getTime() : null;
+      var predDep = schedDep;
+      var why = 'the scheduled departure';
+      if (inbound){
+        var viaInbound = inbound + EST.turnMin * MIN;
+        if (viaInbound > predDep){ predDep = viaInbound; why = 'your plane\u2019s arrival plus turnaround'; }
+      }
+      if (EST.faDepEst){
+        var fa = new Date(EST.faDepEst).getTime();
+        if (fa > predDep){ predDep = fa; why = 'FlightAware\u2019s estimate'; }
+      }
+      var predArr = predDep + block;
+      if (EST.faArrEst){
+        var faa = new Date(EST.faArrEst).getTime();
+        if (faa > predArr) predArr = faa;
+      }
+      var late = Math.round((predDep - schedDep) / MIN);
+      var now = Date.now();
+      if (now >= schedArr){
+        depEl.textContent = 'Departed';
+        arrEl.textContent = 'Landed';
+        noteEl.textContent = 'Flight complete — these were the live estimates while it was upcoming.';
+        return;
+      }
+      depEl.innerHTML = fmtET(predDep).replace(' ', ' <span>') + '</span>' + (late >= 5 ? ' · +' + late + ' min' : '');
+      arrEl.innerHTML = fmtET(predArr).replace(' ', ' <span>') + '</span>' + (late >= 5 ? ' · +' + late + ' min' : '');
+      var board = predDep - EST.boardMin * MIN;
+      var parts = [];
+      if (late >= 5){
+        parts.push('Running about ' + late + ' min late, driven by ' + why + '.');
+      } else {
+        parts.push('On time so far — ' + why + ' still allows the 2:13 PM departure.');
+      }
+      if (inbound){
+        parts.push('Your plane is due into LGA at ' + fmtET(inbound) + '; add a ~' + EST.turnMin + ' min turnaround and boarding around ' + fmtET(board) + '.');
+      } else {
+        parts.push('Boarding around ' + fmtET(board) + '.');
+      }
+      parts.push('This estimate recalculates itself whenever the tracker refreshes the inbound times.');
+      noteEl.textContent = parts.join(' ');
+    }
+    calc(); setInterval(calc, 30000);
   })();
 </script>
 <script>
