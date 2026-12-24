@@ -116,6 +116,10 @@
   .fy-tl .what{ font-size:16px; font-weight:600; }
   .fy-tl .when{ font-size:16px; font-weight:700; font-variant-numeric:tabular-nums; text-align:right; }
   .fy-tl .where{ grid-column:1 / -1; font-size:13.5px; color:var(--fy-muted); }
+  .fy-tl .legprog{ grid-column:1 / -1; display:flex; align-items:center; gap:10px; margin-top:3px; }
+  .fy-tl .legbar{ flex:1; height:6px; background:rgba(255,255,255,.14); border-radius:99px; overflow:hidden; }
+  .fy-tl .legfill{ height:100%; width:0%; background:var(--fy-accent); border-radius:99px; transition:width .6s ease; }
+  .fy-tl .legstat{ font-size:12.5px; font-weight:600; color:var(--fy-muted); white-space:nowrap; font-variant-numeric:tabular-nums; }
 
   /* Details grid */
   .fy-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px 18px; }
@@ -247,10 +251,10 @@
     <div class="fy-card" aria-label="Inbound aircraft tracking">
       <p class="fy-eyebrow">Your plane — N180US · Airbus A321</p>
       <ul class="fy-tl" id="inboundChain">
-        <li><span><strong>AA 1171</strong> · Miami (MIA) → LaGuardia (LGA)</span><span>Wed 7:40 PM → 10:41 PM · Gate 22 · Scheduled · Est. 12 min early</span></li>
-        <li><span><strong>AA 3090</strong> · LaGuardia (LGA) → New Orleans (MSY)</span><span>Thu 6:00 AM → 9:27 AM ET · Gate 22 · Scheduled</span></li>
-        <li><span><strong>AA 3090</strong> · New Orleans (MSY) → LaGuardia (LGA)</span><span>Thu 10:17 AM → 1:15 PM ET · Gate 16 · Terminal B · Scheduled</span></li>
-        <li><span><strong>AA 1315</strong> · LaGuardia (LGA) → Fort Lauderdale (FLL)</span><span>Thu 2:13 PM → 5:23 PM · Your flight</span></li>
+        <li data-dep="2026-12-23T19:40:00-05:00" data-arr="2026-12-23T22:41:00-05:00"><span><strong>AA 1171</strong> · Miami (MIA) → LaGuardia (LGA)</span><span>Wed 7:40 PM → 10:41 PM · Gate 22 · Scheduled · Est. 12 min early</span><span class="legprog"><span class="legbar"><span class="legfill"></span></span><span class="legstat">—</span></span></li>
+        <li data-dep="2026-12-24T06:00:00-05:00" data-arr="2026-12-24T09:27:00-05:00"><span><strong>AA 3090</strong> · LaGuardia (LGA) → New Orleans (MSY)</span><span>Thu 6:00 AM → 9:27 AM ET · Gate 22 · Scheduled</span><span class="legprog"><span class="legbar"><span class="legfill"></span></span><span class="legstat">—</span></span></li>
+        <li data-dep="2026-12-24T10:17:00-05:00" data-arr="2026-12-24T13:15:00-05:00"><span><strong>AA 3090</strong> · New Orleans (MSY) → LaGuardia (LGA)</span><span>Thu 10:17 AM → 1:15 PM ET · Gate 16 · Terminal B · Scheduled</span><span class="legprog"><span class="legbar"><span class="legfill"></span></span><span class="legstat">—</span></span></li>
+        <li data-dep="2026-12-24T14:13:00-05:00" data-arr="2026-12-24T17:23:00-05:00"><span><strong>AA 1315</strong> · LaGuardia (LGA) → Fort Lauderdale (FLL)</span><span>Thu 2:13 PM → 5:23 PM · Your flight</span><span class="legprog"><span class="legbar"><span class="legfill"></span></span><span class="legstat">—</span></span></li>
       </ul>
       <p class="fy-inbound-note" id="inboundNote">The plane lands at LGA at 1:15 PM — 58 minutes before your 2:13 PM departure. Any delay on these legs eats into that turnaround.</p>
     </div>
@@ -564,6 +568,31 @@
       noteEl.textContent = parts.join(' ');
     }
     calc(); setInterval(calc, 30000);
+  })();
+</script>
+<script>
+  /* ===== Inbound leg meters: 0–100% progress + live status, calculated in the page =====
+     Each #inboundChain li carries data-dep / data-arr (ISO, ET offset), refreshed by the tracker update jobs. */
+  (function(){
+    var rows = document.querySelectorAll('#inboundChain li[data-dep][data-arr]');
+    if (!rows.length) return;
+    function tick(){
+      var now = Date.now();
+      rows.forEach(function(li){
+        var dep = new Date(li.getAttribute('data-dep')).getTime();
+        var arr = new Date(li.getAttribute('data-arr')).getTime();
+        var fill = li.querySelector('.legfill');
+        var stat = li.querySelector('.legstat');
+        if (!fill || !stat || isNaN(dep) || isNaN(arr) || arr <= dep) return;
+        var pct, word;
+        if (now < dep){ pct = 0; word = 'Waiting to depart'; }
+        else if (now < arr){ pct = Math.floor((now - dep) / (arr - dep) * 100); word = 'In the air'; }
+        else { pct = 100; word = 'Landed'; }
+        fill.style.width = pct + '%';
+        stat.textContent = word + ' · ' + pct + '%';
+      });
+    }
+    tick(); setInterval(tick, 30000);
   })();
 </script>
 <script>
