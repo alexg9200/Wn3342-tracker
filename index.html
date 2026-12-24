@@ -191,12 +191,12 @@
     <!-- Airline line -->
     <div class="fy-airline">
       <p class="who" style="margin:0">American Airlines <span>· AA 1315</span></p>
-      <span class="fy-pill">Scheduled</span>
+      <span class="fy-pill">Delayed · 1 hr 29 min</span>
     </div>
     <p class="fy-links" style="margin-top:2px">Track live: <a href="https://www.flightaware.com/live/flight/AAL1315" target="_blank" rel="noopener">FlightAware</a> · <a href="https://www.flightradar24.com/data/flights/aa1315" target="_blank" rel="noopener">Flightradar24</a></p>
 
     <!-- Hero route -->
-    <div class="fy-card fy-hero" role="status" aria-label="AA 1315 departs LaGuardia (LGA) on Thu Dec 24 at 2:13 PM ET, arrives Fort Lauderdale (FLL) at 5:23 PM ET">
+    <div class="fy-card fy-hero" role="status" aria-label="AA 1315 is delayed: estimated departure from LaGuardia (LGA) on Thu Dec 24 at 3:42 PM ET (scheduled 2:13 PM), estimated arrival at Fort Lauderdale (FLL) at 6:52 PM ET (scheduled 5:23 PM)">
       <div class="fy-route">
         <div class="fy-airport">
           <div class="fy-code">LGA</div>
@@ -213,17 +213,17 @@
       </div>
       <div class="fy-times">
         <div class="fy-time">
-          <div class="t">2:13 <span>PM</span></div>
-          <div class="d">Thu, Dec 24 · Departs LGA</div>
+          <div class="t">3:42 <span>PM</span></div>
+          <div class="d">Thu, Dec 24 · Departs LGA · was 2:13 PM</div>
         </div>
         <div class="fy-time right">
-          <div class="t">5:23 <span>PM</span></div>
-          <div class="d">Thu, Dec 24 · Arrives FLL</div>
+          <div class="t">6:52 <span>PM</span></div>
+          <div class="d">Thu, Dec 24 · Arrives FLL · was 5:23 PM</div>
         </div>
       </div>
       <div class="fy-progress">
         <div class="bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Flight progress: 0 percent complete"><div class="fill" style="width:0%"></div></div>
-        <div class="lbls" aria-hidden="true"><span>LGA</span><span>Not departed yet</span><span>FLL</span></div>
+        <div class="lbls" aria-hidden="true"><span>LGA</span><span>Delayed — not departed yet</span><span>FLL</span></div>
       </div>
     </div>
 
@@ -231,7 +231,7 @@
     <div class="fy-card fy-count" role="status" aria-label="Countdown to departure">
       <p class="cd-label" id="countdownLabel">Departs in</p>
       <div class="cd-value" id="countdownValue">—</div>
-      <p class="cd-sub">Thu, Dec 24, 2026 · 2:13 PM ET from LaGuardia (LGA)</p>
+      <p class="cd-sub">Thu, Dec 24, 2026 · Delayed — estimated 3:42 PM ET from LaGuardia (LGA) (was 2:13 PM)</p>
     </div>
 
     <!-- Estimated times (calculated live in the page) -->
@@ -253,25 +253,25 @@
     <!-- LaGuardia on-time / delayed / cancelled ratio -->
     <div class="fy-card" aria-label="LaGuardia departures on-time, delayed and cancelled ratio today">
       <p class="fy-eyebrow">LaGuardia today — departures</p>
-      <div class="fy-ratiobar" role="img" aria-label="Departures today at LaGuardia: 61 percent on time, 39 percent delayed, 0 percent cancelled">
-        <span id="lgaBarOn" style="width:61%;background:#2fbf71"></span>
-        <span id="lgaBarDelay" style="width:39%;background:#f5a623"></span>
-        <span id="lgaBarCancel" style="width:0%;background:#e5484d"></span>
+      <div class="fy-ratiobar" role="img" aria-label="Departures today at LaGuardia: 43 percent on time, 57 percent delayed, 25 percent cancelled">
+        <span id="lgaBarOn" style="width:43%;background:#2fbf71"></span>
+        <span id="lgaBarDelay" style="width:57%;background:#f5a623"></span>
+        <span id="lgaBarCancel" style="width:25%;background:#e5484d"></span>
       </div>
-      <p class="fy-ratio-text" id="lgaRatioText">On time <strong>61%</strong> · Delayed <strong>39%</strong> · Cancelled <strong>0%</strong></p>
-      <p class="fy-tsa-note"><span id="lgaRatioNote">224 departures timed so far today · 0 cancellations across 652 tracked flights</span><br /><span id="lgaRatioChecked">Checked Wed Dec 23, 2026, 9:38 PM ET</span> · Source: <a href="https://proflightsearch.com/airport-delays/new-york-LGA" target="_blank" rel="noopener">Pro Flight Search</a></p>
+      <p class="fy-ratio-text" id="lgaRatioText">On time <strong>43%</strong> · Delayed <strong>57%</strong> · Cancelled <strong>25%</strong></p>
+      <p class="fy-tsa-note"><span id="lgaRatioNote">226 departures timed so far today · 1 cancellation across 4 tracked flights</span><br /><span id="lgaRatioChecked">Checked Thu Dec 24, 2026, 10:32 AM ET</span> · Source: <a href="https://proflightsearch.com/airport-delays/new-york-LGA" target="_blank" rel="noopener">Pro Flight Search</a></p>
     </div>
 
     <!-- Your plane (inbound aircraft) -->
     <div class="fy-card" aria-label="Inbound aircraft tracking">
       <p class="fy-eyebrow">Your plane — N180US · Airbus A321</p>
       <ul class="fy-tl" id="inboundChain">
-        <li data-dep="2026-12-23T19:40:00-05:00" data-arr="2026-12-23T22:35:00-05:00"><span><strong>AA 1171</strong> · Miami (MIA) → LaGuardia (LGA)</span><span>Wed 7:40 PM → 10:35 PM · En Route / On Time · Est. 18 min early · Gate 20</span><span class="legprog"><span class="legbar"><span class="legfill"></span></span><span class="legstat">—</span></span></li>
-        <li data-dep="2026-12-24T06:00:00-05:00" data-arr="2026-12-24T09:27:00-05:00"><span><strong>AA 3090</strong> · LaGuardia (LGA) → New Orleans (MSY)</span><span>Thu 6:00 AM → 9:27 AM ET · Gate 20 · Scheduled</span><span class="legprog"><span class="legbar"><span class="legfill"></span></span><span class="legstat">—</span></span></li>
-        <li data-dep="2026-12-24T10:17:00-05:00" data-arr="2026-12-24T13:15:00-05:00"><span><strong>AA 3090</strong> · New Orleans (MSY) → LaGuardia (LGA)</span><span>Thu 10:17 AM → 1:15 PM ET · Gate 16 · Terminal B · Scheduled</span><span class="legprog"><span class="legbar"><span class="legfill"></span></span><span class="legstat">—</span></span></li>
-        <li data-dep="2026-12-24T14:13:00-05:00" data-arr="2026-12-24T17:23:00-05:00"><span><strong>AA 1315</strong> · LaGuardia (LGA) → Fort Lauderdale (FLL)</span><span>Thu 2:13 PM → 5:23 PM · Your flight</span><span class="legprog"><span class="legbar"><span class="legfill"></span></span><span class="legstat">—</span></span></li>
+        <li data-dep="2026-12-23T19:40:00-05:00" data-arr="2026-12-23T22:35:00-05:00"><span><strong>AA 1171</strong> · Miami (MIA) → LaGuardia (LGA)</span><span>Wed 7:39 PM → 10:24 PM · Arrived · 29 min early · Gate 20</span><span class="legprog"><span class="legbar"><span class="legfill"></span></span><span class="legstat">—</span></span></li>
+        <li data-dep="2026-12-24T06:00:00-05:00" data-arr="2026-12-24T09:42:00-05:00"><span><strong>AA 3090</strong> · LaGuardia (LGA) → New Orleans (MSY)</span><span>Thu 5:53 AM → 9:45 AM ET · Arrived · 18 min late · Gate B14</span><span class="legprog"><span class="legbar"><span class="legfill"></span></span><span class="legstat">—</span></span></li>
+        <li data-dep="2026-12-24T10:17:00-05:00" data-arr="2026-12-24T15:07:00-05:00"><span><strong>AA 3090</strong> · New Orleans (MSY) → LaGuardia (LGA)</span><span>Thu 10:17 AM → 3:07 PM ET · Delayed 1 hr 52 min · Est. dep 12:30 PM · Gate 16 · Terminal B</span><span class="legprog"><span class="legbar"><span class="legfill"></span></span><span class="legstat">—</span></span></li>
+        <li data-dep="2026-12-24T14:13:00-05:00" data-arr="2026-12-24T18:52:00-05:00"><span><strong>AA 1315</strong> · LaGuardia (LGA) → Fort Lauderdale (FLL)</span><span>Thu 2:13 PM → 6:52 PM · Delayed 1 hr 29 min · Your flight</span><span class="legprog"><span class="legbar"><span class="legfill"></span></span><span class="legstat">—</span></span></li>
       </ul>
-      <p class="fy-inbound-note" id="inboundNote">The plane lands at LGA at 1:15 PM — 58 minutes before your 2:13 PM departure. Any delay on these legs eats into that turnaround.</p>
+      <p class="fy-inbound-note" id="inboundNote">The plane is due into LGA at 3:07 PM — 54 minutes after your scheduled 2:13 PM departure. FlightAware's 3:42 PM estimated departure leaves only a 35-minute turnaround, so any further slip on the New Orleans leg pushes your flight later.</p>
     </div>
 
     <!-- TSA security wait times -->
@@ -280,14 +280,14 @@
       <div class="fy-tsa-grid">
         <div class="fy-tsa-cell">
           <p class="tsa-label">Standard line</p>
-          <div class="tsa-value" id="tsaStandard">0 min</div>
+          <div class="tsa-value" id="tsaStandard">1 min</div>
         </div>
         <div class="fy-tsa-cell">
           <p class="tsa-label">TSA PreCheck</p>
-          <div class="tsa-value" id="tsaPrecheck">0 min</div>
+          <div class="tsa-value" id="tsaPrecheck">1 min</div>
         </div>
       </div>
-      <p class="fy-tsa-note"><span id="tsaChecked">Checked Dec 23, 9:37 PM EST</span> · Live times from the Port Authority feed on <a href="https://www.laguardiaairport.com/" target="_blank" rel="noopener">laguardiaairport.com</a></p>
+      <p class="fy-tsa-note"><span id="tsaChecked">Checked Dec 24, 10:31 AM EST</span> · Live times from the Port Authority feed on <a href="https://www.laguardiaairport.com/" target="_blank" rel="noopener">laguardiaairport.com</a></p>
     </div>
 
     <!-- Weather -->
@@ -296,14 +296,14 @@
       <div class="fy-tsa-grid">
         <div class="fy-tsa-cell">
           <p class="tsa-label">LGA — Departure</p>
-          <div class="fy-wx-value" id="wxLga">🌧️ Rain &amp; wind · High 64°F<br />Rain 100% (1.06 in) · Wind S 29 mph<br />Wind Advisory in effect Thu</div>
+          <div class="fy-wx-value" id="wxLga">🌧️ Rain &amp; wind · High 63°F<br />Rain 100% (1.23 in) · Wind S 34 mph<br />Wind Advisory in effect Thu · Flood Watch thru Fri 7 AM</div>
         </div>
         <div class="fy-tsa-cell">
           <p class="tsa-label">FLL — Arrival</p>
-          <div class="fy-wx-value" id="wxFll">⛅ Partly cloudy · High 84°F<br />Rain 10% · Wind S 16 mph<br />Evening thunderstorms possible</div>
+          <div class="fy-wx-value" id="wxFll">⛅ Partly cloudy · High 85°F<br />Rain 10% · Wind S 17 mph<br />Thunderstorms likely tonight</div>
         </div>
       </div>
-      <p class="fy-tsa-note"><span id="wxChecked">Forecast checked Wed Dec 23, 2026</span> · Source: weather.com</p>
+      <p class="fy-tsa-note"><span id="wxChecked">Forecast checked Thu Dec 24, 2026</span> · Source: weather.com</p>
     </div>
 
     <!-- Hour-by-hour weather, LGA -->
@@ -348,24 +348,24 @@
       <p class="fy-eyebrow">Timeline</p>
       <ul class="fy-tl">
         <li>
-          <span class="what">Scheduled Departure</span>
-          <span class="when">2:13 PM</span>
-          <span class="where">LGA · Terminal B · Gate 16</span>
+          <span class="what">Estimated Departure</span>
+          <span class="when">3:42 PM</span>
+          <span class="where">LGA · Terminal B · Gate 16 · scheduled 2:13 PM</span>
         </li>
         <li>
           <span class="what">Takeoff</span>
-          <span class="when">—</span>
-          <span class="where">Scheduled — not departed yet</span>
+          <span class="when">3:52 PM</span>
+          <span class="where">Estimated — not departed yet</span>
         </li>
         <li>
           <span class="what">Landing</span>
-          <span class="when">—</span>
-          <span class="where">Scheduled — not departed yet</span>
+          <span class="when">6:42 PM</span>
+          <span class="where">Estimated — not departed yet</span>
         </li>
         <li>
           <span class="what">Arrival</span>
-          <span class="when">5:23 PM</span>
-          <span class="where">FLL · Terminal 3 · Gate E3 · Baggage 5</span>
+          <span class="when">6:52 PM</span>
+          <span class="where">FLL · Terminal 3 · Gate E3 · Baggage B5 · scheduled 5:23 PM</span>
         </li>
       </ul>
     </div>
@@ -379,7 +379,7 @@
         <div><span>Duration</span>3 hrs 10 min</div>
         <div><span>Distance</span>1,079 mi</div>
         <div><span>Passengers</span>Eugene &amp; Jodi</div>
-        <div><span>Status</span>Scheduled</div>
+        <div><span>Status</span>Delayed — est. dep 3:42 PM</div>
         <div><span>Route</span>Nonstop</div>
       </div>
     </div>
@@ -393,9 +393,9 @@
       </button>
       <div class="map-panel" id="mapPanel" hidden>
         <div class="frame">
-          <div id="map" role="img" aria-label="Map — AA 1315 departs Thu, Dec 24; the plane's live position will appear here once it is airborne"></div>
+          <div id="map" role="img" aria-label="Map — AA 1315 delayed, estimated departure 3:42 PM Thu, Dec 24; the plane's live position will appear here once it is airborne"></div>
         </div>
-        <p class="caption"><strong>Not departed yet:</strong> the live map will show the plane once AA 1315 is airborne on Thu, Dec 24.</p>
+        <p class="caption"><strong>Not departed yet:</strong> your plane is in New Orleans, due back at LGA at 3:07 PM; the live map will show it once AA 1315 is airborne.</p>
       </div>
     </div>
 
@@ -406,7 +406,7 @@
       <p>Drive from home — <strong>57 Vermont St, Melville</strong> — to LaGuardia (LGA) is about <strong>50 min · 32 miles</strong> in normal traffic. Thursday brings rain and wind all day, so the drive can run <strong>60–75 min</strong>. Leaving by 11:00 AM gets you there about <strong>2 hours before</strong> the 2:13 PM departure. It's Christmas Eve — recheck traffic before you head out.</p>
     </div>
 
-    <p class="fy-updated" role="status"><span aria-hidden="true">🕒</span> Last updated <strong id="lastUpdated">Wed Dec 23, 2026 at 9:38 PM ET</strong></p>
+    <p class="fy-updated" role="status"><span aria-hidden="true">🕒</span> Last updated <strong id="lastUpdated">Thu Dec 24, 2026 at 10:32 AM ET</strong></p>
 
   </div>
   </section><!-- /panel-flight -->
@@ -522,9 +522,9 @@
   var EST = {
     schedDep: '2026-12-24T14:13:00-05:00',
     schedArr: '2026-12-24T17:23:00-05:00',
-    inboundArr: '2026-12-24T13:15:00-05:00',
-    faDepEst: null,
-    faArrEst: null,
+    inboundArr: '2026-12-24T15:07:00-05:00',
+    faDepEst: '2026-12-24T15:42:00-05:00',
+    faArrEst: '2026-12-24T18:52:00-05:00',
     turnMin: 50,
     boardMin: 40
   };
