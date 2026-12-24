@@ -83,6 +83,9 @@
   .fy-progress .bar{ height:6px; background:rgba(255,255,255,.14); border-radius:99px; overflow:hidden; }
   .fy-progress .fill{ height:100%; width:0%; background:var(--fy-accent); border-radius:99px; }
   .fy-progress .lbls{ display:flex; justify-content:space-between; font-size:12.5px; font-weight:600; color:var(--fy-muted); margin-top:7px; }
+  .fy-ratiobar{ display:flex; height:10px; border-radius:99px; overflow:hidden; background:rgba(255,255,255,.14); margin:6px 0 10px; }
+  .fy-ratiobar span{ display:block; height:100%; }
+  .fy-ratio-text{ font-size:16px; font-weight:600; margin:0; }
 
   /* Countdown */
   .fy-count{ text-align:center; padding:20px 18px; }
@@ -245,6 +248,18 @@
         </div>
       </div>
       <p class="fy-inbound-note" id="estNote">Calculating…</p>
+    </div>
+
+    <!-- LaGuardia on-time / delayed / cancelled ratio -->
+    <div class="fy-card" aria-label="LaGuardia departures on-time, delayed and cancelled ratio today">
+      <p class="fy-eyebrow">LaGuardia today — departures</p>
+      <div class="fy-ratiobar" role="img" aria-label="Departures today at LaGuardia: 61 percent on time, 39 percent delayed, 0 percent cancelled">
+        <span id="lgaBarOn" style="width:61%;background:#2fbf71"></span>
+        <span id="lgaBarDelay" style="width:39%;background:#f5a623"></span>
+        <span id="lgaBarCancel" style="width:0%;background:#e5484d"></span>
+      </div>
+      <p class="fy-ratio-text" id="lgaRatioText">On time <strong>61%</strong> · Delayed <strong>39%</strong> · Cancelled <strong>0%</strong></p>
+      <p class="fy-tsa-note"><span id="lgaRatioNote">224 departures timed so far today · 0 cancellations across 652 tracked flights</span><br /><span id="lgaRatioChecked">Checked Wed Dec 23, 2026, 7:39 PM ET</span> · Source: <a href="https://proflightsearch.com/airport-delays/new-york-LGA" target="_blank" rel="noopener">Pro Flight Search</a></p>
     </div>
 
     <!-- Your plane (inbound aircraft) -->
