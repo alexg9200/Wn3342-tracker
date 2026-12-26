@@ -57,6 +57,34 @@
     padding: .8rem 1rem .7rem;
   }
   .toolbar-inner { max-width: 1180px; margin: 0 auto; }
+  .toolbar.is-collapsed { padding-bottom: .55rem; }
+  .toolbar-bar { display: flex; align-items: center; margin-bottom: .65rem; }
+  .toolbar.is-collapsed .toolbar-bar { margin-bottom: 0; }
+  .filter-toggle {
+    display: flex; align-items: center; justify-content: space-between; gap: .8rem;
+    width: 100%; font: inherit; cursor: pointer; text-align: left;
+    background: var(--surface); color: var(--ink);
+    border: 1.5px solid var(--line); border-radius: 12px;
+    padding: .55rem .75rem .55rem .9rem; min-height: 2.75rem;
+  }
+  .filter-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .filter-toggle-text { display: flex; flex-direction: column; gap: .05rem; min-width: 0; }
+  .filter-toggle-title { font-weight: 750; font-size: .95rem; line-height: 1.2; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+  .filter-toggle-sub { font-size: .8rem; color: var(--muted); line-height: 1.25; font-weight: 500; }
+  .filter-active-dot {
+    display: none; font-size: .7rem; font-weight: 750; letter-spacing: .02em;
+    background: var(--accent); color: var(--accent-ink);
+    padding: .18rem .5rem; border-radius: 999px; white-space: nowrap;
+  }
+  .filter-active-dot.show { display: inline-block; }
+  .filter-toggle-chevron {
+    flex: 0 0 auto; width: 2rem; height: 2rem; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .filter-toggle-chevron svg { transition: transform .18s ease; display: block; }
+  .filter-toggle[aria-expanded="true"] .filter-toggle-chevron svg { transform: rotate(180deg); }
+  @media (prefers-reduced-motion: reduce) { .filter-toggle-chevron svg { transition: none; } }
   .search-row { display: flex; gap: .6rem; align-items: center; }
   .search-wrap { position: relative; flex: 1; }
   .search-wrap svg { position: absolute; left: .7rem; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
@@ -251,8 +279,18 @@
 </style>
 </head>
 <body>
-<div class="toolbar">
+<div class="toolbar" id="toolbar">
   <div class="toolbar-inner">
+    <div class="toolbar-bar">
+      <button type="button" class="filter-toggle" id="filterToggle" aria-expanded="true" aria-controls="filterPanel">
+        <span class="filter-toggle-text">
+          <span class="filter-toggle-title">Search &amp; filters <span class="filter-active-dot" id="filterActiveDot">Filters on</span></span>
+          <span class="filter-toggle-sub" id="filterToggleSub">Tap the arrow to hide — see all exercises</span>
+        </span>
+        <span class="filter-toggle-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+      </button>
+    </div>
+    <div id="filterPanel">
     <div class="search-row">
       <div class="search-wrap">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z" fill="currentColor"/></svg>
@@ -266,6 +304,7 @@
     <div class="filter-block"><p class="filter-label">Difficulty — build a progression, low to high</p><div class="pill-row" role="group" aria-label="Filter by difficulty level"><button type="button" class="pill is-active" data-diff-filter="__all">All levels</button><button type="button" class="pill diff-pill diff-pill-1" data-diff-filter="1">L1 · Very Low · 75</button><button type="button" class="pill diff-pill diff-pill-2" data-diff-filter="2">L2 · Low · 90</button><button type="button" class="pill diff-pill diff-pill-3" data-diff-filter="3">L3 · Moderate · 81</button><button type="button" class="pill diff-pill diff-pill-4" data-diff-filter="4">L4 · High · 59</button><button type="button" class="pill diff-pill diff-pill-5" data-diff-filter="5">L5 · Very High · 68</button></div></div>
     <div class="filter-block"><p class="filter-label">Diagnosis / condition</p><div class="chip-row" role="group" aria-label="Filter by diagnosis"><button type="button" class="chip is-active" data-diag-filter="__all">All diagnoses</button><button type="button" class="chip" data-diag-filter="postop-knee">Post-Op Knee / ACL · 32</button><button type="button" class="chip" data-diag-filter="knee-pain">Knee Pain · PFPS & OA · 109</button><button type="button" class="chip" data-diag-filter="hip">Hip Pain · OA & Glute · 153</button><button type="button" class="chip" data-diag-filter="low-back">Low Back Pain · 70</button><button type="button" class="chip" data-diag-filter="shoulder">Shoulder · Rotator Cuff · 120</button><button type="button" class="chip" data-diag-filter="neck">Neck Pain · 34</button><button type="button" class="chip" data-diag-filter="ankle">Ankle · Achilles & Calf · 87</button><button type="button" class="chip" data-diag-filter="balance">Balance & Falls Prevention · 76</button><button type="button" class="chip" data-diag-filter="return-sport">Return to Sport · 70</button></div></div>
     <div class="filter-block prog-toggle-row"><label class="prog-toggle"><input type="checkbox" id="progMode"> <span>Progression view — list matching exercises in one list, Level 1 → Level 5</span></label></div>
+    </div>
     <p class="count-line" id="countLine" aria-live="polite"></p>
   </div>
 </div>
@@ -326,6 +365,11 @@
   var search = document.getElementById('search');
   var clearBtn = document.getElementById('clearBtn');
   var countLine = document.getElementById('countLine');
+  var toolbar = document.getElementById('toolbar');
+  var filterToggle = document.getElementById('filterToggle');
+  var filterPanel = document.getElementById('filterPanel');
+  var filterToggleSub = document.getElementById('filterToggleSub');
+  var filterActiveDot = document.getElementById('filterActiveDot');
   var emptyState = document.getElementById('emptyState');
   var muscleSelected = document.getElementById('muscleSelected');
   var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
@@ -431,7 +475,14 @@
     });
     muscleSelected.textContent = sel.length ? '— ' + sel.length + ' selected' : '';
     emptyState.classList.toggle('show', shown === 0);
+    var hasActiveFilters = !!(q || activeRegion !== '__all' || activeCategory !== '__all' || activeDiff !== '__all' || activeDiag !== '__all' || sel.length || progModeBox.checked);
     clearBtn.classList.toggle('show', !!(q || activeRegion !== '__all' || activeCategory !== '__all' || activeDiff !== '__all' || activeDiag !== '__all' || sel.length));
+    if (filterActiveDot) filterActiveDot.classList.toggle('show', hasActiveFilters);
+    if (filterToggle && filterPanel && filterPanel.hidden) {
+      if (filterToggleSub) filterToggleSub.textContent = hasActiveFilters ? 'Hidden — filters still on. Tap to show them again' : 'Hidden — tap to show search & filters again';
+    } else if (filterToggleSub) {
+      filterToggleSub.textContent = 'Tap the arrow to hide — see all exercises';
+    }
     var muscleText = '';
     if (sel.length) {
       var names = sel.map(function (s) { return LABELS[s] || s; });
@@ -516,6 +567,16 @@
   });
   progModeBox.addEventListener('change', apply);
   search.addEventListener('input', apply);
+  if (filterToggle && filterPanel) {
+    filterToggle.addEventListener('click', function () {
+      var expanded = filterToggle.getAttribute('aria-expanded') === 'true';
+      var nextExpanded = !expanded;
+      filterToggle.setAttribute('aria-expanded', nextExpanded ? 'true' : 'false');
+      filterPanel.hidden = !nextExpanded;
+      if (toolbar) toolbar.classList.toggle('is-collapsed', !nextExpanded);
+      apply();
+    });
+  }
   clearBtn.addEventListener('click', function () {
     search.value = '';
     activeRegion = '__all'; activeCategory = '__all'; activeDiff = '__all'; activeDiag = '__all'; activeMuscles = {};
